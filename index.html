@@ -3,22 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Master 2 ML - Plateforme Interactive</title>
+    <title>Master 2 ML — Plateforme Interactive & QCM (200+ questions)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0f172a; /* Slate 900 */
+            background-color: #0f172a;
             color: #f8fafc;
             overflow-x: hidden;
         }
+        code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
 
-        /* ===== SYSTÈME DE CARTES (CORRIGÉ ET ROBUSTE) ===== */
-        .perspective-1000 {
-            perspective: 1000px;
-        }
+        .perspective-1000 { perspective: 1000px; }
         .flip-card-inner {
             position: relative;
             width: 100%;
@@ -28,9 +25,7 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             border-radius: 1.5rem;
         }
-        .flip-card-inner.flipped {
-            transform: rotateY(180deg);
-        }
+        .flip-card-inner.flipped { transform: rotateY(180deg); }
         .flip-card-front, .flip-card-back {
             position: absolute;
             width: 100%;
@@ -42,56 +37,21 @@
             background: linear-gradient(145deg, #1e293b, #0f172a);
             display: flex;
             flex-direction: column;
-            overflow: hidden; /* Cacher le débordement global */
+            overflow: hidden;
         }
-        .flip-card-back {
-            transform: rotateY(180deg);
-            background: #1e293b;
-        }
-        /* Conteneur interne pour le scroll de la réponse sans casser la 3D */
-        .card-content-scroll {
-            flex: 1;
-            overflow-y: auto;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        /* Scrollbar esthétique */
+        .flip-card-back { transform: rotateY(180deg); background: #1e293b; }
+        .card-content-scroll { flex: 1; overflow-y: auto; padding: 2rem; display: flex; flex-direction: column; }
+
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
 
-        /* ===== STYLES DU JEU D'ASSOCIATION ===== */
-        .match-item {
-            transition: all 0.2s;
-            cursor: pointer;
-            border: 2px solid #334155;
-        }
-        .match-item:hover:not(.paired):not(.selected) {
-            border-color: #38bdf8;
-            background-color: #0f172a;
-        }
-        .match-item.selected {
-            border-color: #facc15; /* Jaune */
-            background-color: #1e293b;
-            box-shadow: 0 0 15px rgba(250, 204, 21, 0.2);
-            transform: scale(1.02);
-        }
-        .match-item.paired {
-            border-color: #22c55e; /* Vert */
-            background-color: #064e3b;
-            color: #a7f3d0;
-            opacity: 0.6;
-            cursor: default;
-        }
-        .match-item.error {
-            animation: shake 0.4s;
-            border-color: #ef4444; /* Rouge */
-            background-color: #7f1d1d;
-        }
+        .match-item { transition: all 0.2s; cursor: pointer; border: 2px solid #334155; }
+        .match-item:hover:not(.paired):not(.selected) { border-color: #38bdf8; background-color: #0f172a; }
+        .match-item.selected { border-color: #facc15; background-color: #1e293b; transform: scale(1.02); }
+        .match-item.paired { border-color: #22c55e; background-color: #064e3b; color: #a7f3d0; opacity: 0.65; cursor: default; }
+        .match-item.error { animation: shake 0.4s; border-color: #ef4444; background-color: #7f1d1d; }
 
-        /* ===== UTILITAIRES & ANIMATIONS ===== */
         .math-formula {
             background: #020617;
             padding: 0.75rem;
@@ -108,21 +68,16 @@
             border: 1px solid #334155;
             border-radius: 1rem;
             padding: 1.5rem;
-            transition: transform 0.2s;
         }
-        .cheat-card:hover { transform: translateY(-2px); border-color: #475569; }
-        .accordion-content {
-            max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
-        }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
         .accordion-item.active .accordion-content { max-height: 2000px; padding: 1rem 1.25rem; }
         .accordion-item.active .accordion-icon { transform: rotate(180deg); }
 
         @keyframes pop {
-            0% { transform: scale(0.95); opacity: 0; }
+            0% { transform: scale(0.97); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
-        .animate-pop { animation: pop 0.4s ease-out forwards; }
-        
+        .animate-pop { animation: pop 0.35s ease-out forwards; }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-5px); }
@@ -136,23 +91,28 @@
     <header class="w-full max-w-7xl flex flex-col mb-8 gap-4">
         <div class="text-center">
             <h1 class="text-3xl sm:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-indigo-400">
-                Machine Learning M2
+                Machine Learning M2 — Plateforme & QCM
             </h1>
+            <p id="qcm-bank-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
+                Cours CM_ML + Annales 2024-2026 • Chargement de la banque...
+            </p>
         </div>
-        
-        <!-- Onglets -->
+
         <div class="flex flex-wrap bg-slate-800 p-1.5 rounded-xl border border-slate-700 shadow-inner w-full justify-center gap-1 sm:gap-2">
-            <button id="tab-flashcards" onclick="switchTab('flashcards')" class="nav-btn flex-auto sm:flex-none px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-lg bg-sky-500 text-slate-900 transition-all shadow-sm">
+            <button id="tab-qcm" onclick="switchTab('qcm')" class="nav-btn flex-auto sm:flex-none px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-lg bg-sky-500 text-slate-900 transition-all shadow-sm">
+                🧪 QCM (200+)
+            </button>
+            <button id="tab-flashcards" onclick="switchTab('flashcards')" class="nav-btn flex-auto sm:flex-none px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all">
                 🗂️ Flashcards
             </button>
             <button id="tab-cheatsheets" onclick="switchTab('cheatsheets')" class="nav-btn flex-auto sm:flex-none px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all">
-                📝 Synthèses
+                📝 Synthèses & Pièges
             </button>
             <button id="tab-exam" onclick="switchTab('exam')" class="nav-btn flex-auto sm:flex-none px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all">
                 🎓 Annales Examen
             </button>
             <button id="tab-match" onclick="switchTab('match')" class="nav-btn flex-auto sm:flex-none px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all">
-                🧩 Jeu d'Association
+                🧩 Association
             </button>
             <button id="tab-visuel" onclick="switchTab('visuel')" class="nav-btn flex-auto sm:flex-none px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-slate-200 transition-all">
                 🖼️ Bilan Visuel
@@ -161,814 +121,753 @@
     </header>
 
     <main class="w-full max-w-7xl flex-1 flex flex-col items-center justify-start relative">
-        
-        <div id="view-flashcards" class="w-full max-w-2xl flex flex-col items-center animate-pop">
-            
-            <nav class="w-full flex flex-wrap gap-2 mb-6 justify-center" id="category-filters"></nav>
 
-            <div class="w-full bg-slate-800 rounded-full h-4 border border-slate-700 relative overflow-hidden mb-6 shadow-inner">
-                <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full transition-all duration-500 w-0"></div>
-                <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white shadow-sm">0/0</span>
+        <!-- ================= ONGLET QCM (200+ QUESTIONS) ================= -->
+        <section id="view-qcm" class="w-full max-w-5xl flex flex-col gap-5 pb-14 animate-pop">
+            <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Entraînement QCM Chronométré (QCU / QCM / Saisie / Ordre)</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Inclut les notions du cours, les pièges classiques (data leakage, encodage cible, déséquilibre) et les annales 2024-2026.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="bg-slate-950 border border-slate-700 px-3.5 py-2 rounded-xl flex items-center gap-2.5">
+                            <div>
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Chrono</div>
+                                <div id="qcm-timer" class="mono text-sm font-bold text-amber-400">30:00</div>
+                            </div>
+                            <button id="qcm-timer-btn" type="button" onclick="toggleQcmTimer()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 hover:bg-sky-400">
+                                Démarrer
+                            </button>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl text-right">
+                            <div class="text-[10px] uppercase text-slate-400 font-semibold">Répondues</div>
+                            <div class="text-sm font-bold text-white"><span id="qcm-answered">0</span> / <span id="qcm-total">20</span></div>
+                        </div>
+                        <div class="bg-emerald-950/60 border border-emerald-700/60 px-3 py-2 rounded-xl text-right">
+                            <div class="text-[10px] uppercase text-emerald-300 font-semibold">Note / 20</div>
+                            <div class="text-sm font-bold text-emerald-300"><span id="qcm-grade">0.0</span> / 20</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-700">
+                    <div id="qcm-progress" class="bg-gradient-to-r from-sky-400 to-indigo-400 h-full transition-all duration-300" style="width:0%"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-400">Tirage :</span>
+                        <button type="button" data-qdraw="20" class="qdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950">20</button>
+                        <button type="button" data-qdraw="50" class="qdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700">50</button>
+                        <button type="button" data-qdraw="100" class="qdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700">100</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="prepareQcmSession(true)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300">
+                            Nouveau tirage + 30 min
+                        </button>
+                        <button type="button" onclick="toggleQcmSummary()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-950 text-white border border-slate-600 hover:bg-slate-900">
+                            Bilan par chapitre
+                        </button>
+                    </div>
+                </div>
+
+                <div id="qcm-chapter-filters" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Écran de fin -->
+            <!-- Bilan par chapitre -->
+            <div id="qcm-summary" class="hidden bg-slate-800 border border-sky-500/40 rounded-2xl p-5 shadow-lg">
+                <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Bilan de session</h3>
+                        <p id="qcm-summary-sub" class="text-xs sm:text-sm text-slate-400"></p>
+                    </div>
+                    <button type="button" onclick="toggleQcmSummary()" class="text-slate-400 hover:text-white font-bold px-2">✕</button>
+                </div>
+                <div id="qcm-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <div id="qcm-questions-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ================= FLASHCARDS ================= -->
+        <div id="view-flashcards" class="hidden w-full max-w-2xl flex-col items-center animate-pop">
+            <nav class="w-full flex flex-wrap gap-2 mb-6 justify-center" id="category-filters"></nav>
+            <div class="w-full bg-slate-800 rounded-full h-4 border border-slate-700 relative overflow-hidden mb-6 shadow-inner">
+                <div id="progress-bar" class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full transition-all duration-500 w-0"></div>
+                <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white">0/0</span>
+            </div>
             <div id="completion-screen" class="hidden flex-col items-center justify-center text-center p-8 bg-slate-800 rounded-3xl border border-slate-700 w-full min-h-[400px]">
                 <span class="text-6xl mb-4">🏆</span>
                 <h2 class="text-2xl font-bold mb-2 text-white">Révision de cette catégorie terminée !</h2>
-                <p class="text-slate-400 mb-6">Vous maitrisez ces concepts. Continuez comme ça pour l'examen.</p>
-                <button onclick="resetDeck()" class="px-6 py-3 bg-sky-500 hover:bg-sky-400 text-slate-900 font-bold rounded-xl transition-colors shadow-lg">Recommencer</button>
+                <button onclick="resetDeck()" class="px-6 py-3 bg-sky-500 hover:bg-sky-400 text-slate-900 font-bold rounded-xl">Recommencer</button>
             </div>
-
-            <!-- Carte de révision -->
             <div id="flashcard-container" class="perspective-1000 w-full h-[450px]">
                 <div id="flashcard" class="flip-card-inner cursor-pointer" onclick="flipCard()">
-                    
-                    <!-- Recto (Question) -->
                     <div class="flip-card-front justify-center items-center p-6 text-center">
                         <span id="card-category" class="absolute top-4 left-4 px-3 py-1 bg-slate-800 text-sky-400 text-xs font-semibold rounded-full border border-slate-700">Catégorie</span>
-                        <h2 id="card-question" class="text-2xl sm:text-3xl font-bold leading-tight mt-6 text-balance text-white">Question ?</h2>
-                        <div class="absolute bottom-6 flex items-center gap-2 text-slate-400 text-sm animate-pulse bg-slate-800/80 px-4 py-2 rounded-full">
+                        <h2 id="card-question" class="text-2xl sm:text-3xl font-bold leading-tight mt-6 text-white">Question ?</h2>
+                        <div class="absolute bottom-6 flex items-center gap-2 text-slate-400 text-sm bg-slate-800/80 px-4 py-2 rounded-full">
                             <span>👆</span> Cliquez sur la carte pour révéler la réponse
                         </div>
                     </div>
-                    
-                    <!-- Verso (Réponse) -->
                     <div class="flip-card-back">
                         <div class="card-content-scroll">
                             <div class="flex justify-between items-start mb-4 border-b border-slate-700 pb-2">
                                 <h3 class="text-lg font-bold text-sky-400">Réponse Détaillée</h3>
-                                <span class="text-xs text-slate-500">Cliquez au centre pour retourner</span>
+                                <span class="text-xs text-slate-500">Cliquez pour retourner</span>
                             </div>
                             <div id="card-answer" class="text-slate-200 text-sm sm:text-base leading-relaxed space-y-3 flex-1"></div>
-                            <div id="card-visual" class="mt-4 w-full flex justify-center bg-slate-900 rounded-xl p-3 border border-slate-800"></div>
+                            <div id="card-visual" class="mt-4 w-full flex justify-center bg-slate-900 rounded-xl p-3 border border-slate-800 hidden"></div>
                         </div>
                     </div>
-
                 </div>
             </div>
-
-            <!-- Contrôles -->
             <div id="controls" class="w-full flex gap-4 mt-6 opacity-0 transition-opacity duration-300 pointer-events-none">
-                <button onclick="markCard(false, event)" class="flex-1 py-3 sm:py-4 bg-slate-800 hover:bg-slate-700 text-red-400 font-bold rounded-xl border border-red-900/30 transition-colors shadow-lg active:scale-95">
-                    ❌ À revoir
-                </button>
-                <button onclick="markCard(true, event)" class="flex-1 py-3 sm:py-4 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl shadow-lg shadow-sky-500/20 transition-colors active:scale-95">
-                    ✅ Je savais
-                </button>
+                <button onclick="markCard(false, event)" class="flex-1 py-3 sm:py-4 bg-slate-800 hover:bg-slate-700 text-red-400 font-bold rounded-xl border border-red-900/30">❌ À revoir</button>
+                <button onclick="markCard(true, event)" class="flex-1 py-3 sm:py-4 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl">✅ Je savais</button>
             </div>
         </div>
 
-        <div id="view-match" class="hidden w-full max-w-5xl flex-col items-center animate-pop pb-12">
-            
-            <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 mb-6 w-full text-center">
-                <h2 class="text-2xl font-bold text-white mb-2">Jeu d'Association : Modèles & Caractéristiques</h2>
-                <p class="text-slate-400 text-sm mb-4">Associez chaque algorithme (à gauche) à sa définition ou particularité exacte (à droite).</p>
-                <div class="flex justify-center gap-4 text-sm font-semibold">
-                    <span class="text-sky-400 bg-sky-900/30 px-3 py-1 rounded">Score: <span id="match-score">0</span>/<span id="match-total">0</span></span>
-                    <button onclick="resetMatchingGame()" class="text-slate-300 underline hover:text-white">Réinitialiser le jeu</button>
+        <!-- ================= SYNTHÈSES & PIÈGES ================= -->
+        <div id="view-cheatsheets" class="hidden grid-cols-1 md:grid-cols-2 gap-6 w-full pb-12 animate-pop">
+            <div class="cheat-card flex flex-col">
+                <h2 class="text-xl font-bold text-sky-400 mb-4 border-b border-slate-700 pb-3">1. Notions clés & Pièges (Préparation / Évaluation)</h2>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                    <li><strong>Data Leakage :</strong> Toujours placer <code>SimpleImputer</code> et <code>StandardScaler</code> dans un <code>Pipeline</code> à l'intérieur de la validation croisée.</li>
+                    <li><strong>Encodage cible (Breast Cancer) :</strong> Vérifier l'ordre des classes ; inverser <code>y</code> si besoin pour que <code>1</code> soit la classe positive à détecter.</li>
+                    <li><strong>Déséquilibre des classes :</strong> L'<em>Accuracy</em> est trompeuse ; privilégier <em>Recall</em> (minimiser FN en santé), <em>F1-macro</em> en multiclasse déséquilibrée.</li>
+                    <li><strong>R² &lt; 0 :</strong> Le modèle est pire que la prédiction constante de la moyenne.</li>
+                </ul>
+            </div>
+            <div class="cheat-card flex flex-col">
+                <h2 class="text-xl font-bold text-purple-400 mb-4 border-b border-slate-700 pb-3">2. Modèles, LASSO & Deep Learning</h2>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                    <li><strong>Naïf Bayésien :</strong> Indépendance conditionnelle des attributs ; <code>1e-9</code> évite division par zéro et probabilité nulle sur valeur inconnue.</li>
+                    <li><strong>LASSO (L1) :</strong> Pénalité <code>α Σ|βj|</code> non dérivable en 0, favorisant la parcimonie (sélection de variables) ; résolu par descente de coordonnées / seuillage doux.</li>
+                    <li><strong>K-Means :</strong> Convergence garantie vers un minimum local de la SSE ; sensible à l'initialisation (méthode du coude / silhouette).</li>
+                    <li><strong>CNN / U-Net :</strong> Convolution + Pooling (réduction/invariance), Unpooling/Déconvolution + ponts (<em>bridges</em>) en segmentation.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ================= ANNALES EXAMEN ================= -->
+        <div id="view-exam" class="hidden w-full max-w-4xl flex-col gap-4 pb-12 animate-pop">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 mb-2">
+                <h2 class="text-2xl font-bold text-white mb-1">Annales 2024-2025 & 2025-2026</h2>
+                <p class="text-slate-400 text-sm">Rappels de correction des sujets Sessions 1 & 2 (réponses justifiées attendues).</p>
+            </div>
+            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)">
+                    <span class="font-bold text-sky-400">Session 1 (24-25) • Arbre de décision & encodage</span>
+                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
+                </button>
+                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
+                    <code>LabelEncoder</code> convertit les modalités catégorielles en entiers ; l'entropie vaut <code>0</code> sur un nœud pur et <code>1</code> sur un partage 50/50 binaire.
                 </div>
             </div>
+            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)">
+                    <span class="font-bold text-sky-400">Session 2 (24-25) • myPredictor & lissage 1e-9</span>
+                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
+                </button>
+                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
+                    Équivalent à <code>CategoricalNB</code> ; <code>1e-9</code> évite la division par zéro au dénominateur et l'annulation totale du produit de vraisemblance.
+                </div>
+            </div>
+            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
+                <button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)">
+                    <span class="font-bold text-sky-400">Session 1 (25-26) • LASSO & seuillage doux</span>
+                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
+                </button>
+                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
+                    La norme L1 n'est pas dérivable en 0 ; l'opérateur de seuillage doux met à jour chaque coordonnée à partir du résidu partiel <code>r^(-j)</code>.
+                </div>
+            </div>
+        </div>
 
-            <!-- Grille du jeu -->
+        <!-- ================= ASSOCIATION ================= -->
+        <div id="view-match" class="hidden w-full max-w-5xl flex-col items-center animate-pop pb-12">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 mb-6 w-full text-center">
+                <h2 class="text-2xl font-bold text-white mb-2">Jeu d'Association : Modèles & Caractéristiques</h2>
+                <div class="flex justify-center gap-4 text-sm font-semibold">
+                    <span class="text-sky-400 bg-sky-900/30 px-3 py-1 rounded">Score: <span id="match-score">0</span>/<span id="match-total">0</span></span>
+                    <button onclick="resetMatchingGame()" class="text-slate-300 underline hover:text-white">Réinitialiser</button>
+                </div>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full relative">
-                
-                <!-- Colonne Algos -->
-                <div class="flex flex-col gap-3" id="match-col-algos">
-                    <!-- Rempli en JS -->
-                </div>
-
-                <!-- Colonne Définitions -->
-                <div class="flex flex-col gap-3" id="match-col-defs">
-                    <!-- Rempli en JS -->
-                </div>
-
-                <!-- Ligne de connexion visuelle (cachée sur mobile) -->
+                <div class="flex flex-col gap-3" id="match-col-algos"></div>
+                <div class="flex flex-col gap-3" id="match-col-defs"></div>
                 <div id="match-victory" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-10 flex-col items-center justify-center rounded-xl border border-green-500/50">
                     <span class="text-6xl mb-4">🎉</span>
                     <h3 class="text-3xl font-bold text-green-400 mb-4">Parfait !</h3>
-                    <p class="text-white mb-6">Vous avez associé tous les concepts correctement.</p>
-                    <button onclick="resetMatchingGame()" class="px-6 py-2 bg-green-500 hover:bg-green-400 text-slate-900 font-bold rounded-lg transition-colors">Rejouer</button>
+                    <button onclick="resetMatchingGame()" class="px-6 py-2 bg-green-500 text-slate-900 font-bold rounded-lg">Rejouer</button>
                 </div>
             </div>
         </div>
 
+        <!-- ================= BILAN VISUEL ================= -->
         <div id="view-visuel" class="hidden w-full max-w-5xl flex-col items-center animate-pop pb-12">
             <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 mb-6 w-full text-center">
                 <h2 class="text-2xl font-bold text-white mb-2">Bilan Visuel : Machine Learning Cheatsheet</h2>
-                <p class="text-slate-400 text-sm">Voici la vue d'ensemble des algorithmes que vous devez retenir. Analysez les colonnes "Pros", "Cons" et "Use Case" pour l'examen.</p>
             </div>
-            
-            <div class="w-full bg-white rounded-xl p-2 shadow-2xl border border-slate-600 overflow-hidden relative group">
-                <p class="text-slate-500 text-xs text-center mb-2 bg-slate-100 p-2 rounded">
-                    Image source: "cheatsheet_ML.jpeg" - Fiche de synthèse (Supervisé, Non-Supervisé, Avantages, Inconvénients)
-                </p>
-                <!-- Image Responsive avec capacité d'agrandissement -->
+            <div class="w-full bg-white rounded-xl p-2 shadow-2xl border border-slate-600 overflow-hidden">
                 <div class="overflow-auto max-h-[80vh] w-full bg-gray-50 flex justify-center">
-                    <img src="cheatsheet_ML.jpeg" alt="Machine Learning Algorithms Cheatsheet" 
+                    <img src="cheatsheet_ML.jpeg" alt="Machine Learning Algorithms Cheatsheet"
                          class="max-w-full h-auto object-contain"
-                         onerror="this.onerror=null; this.src='https://placehold.co/800x1200/1e293b/38bdf8?text=Image+Non+Trouvée\n(cheatsheet_ML.jpeg+absente+du+dossier)'">
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x1200/1e293b/38bdf8?text=cheatsheet_ML.jpeg+absent'">
                 </div>
             </div>
         </div>
-
-        <div id="view-cheatsheets" class="hidden grid-cols-1 md:grid-cols-2 gap-6 w-full pb-12 animate-pop">
-            
-            <!-- Fiche 1 : Supervisé -->
-            <div class="cheat-card flex flex-col">
-                <h2 class="text-xl font-bold text-sky-400 mb-4 border-b border-slate-700 pb-3 flex items-center gap-2">
-                    1. Apprentissage Supervisé
-                </h2>
-                <div class="flex-1 space-y-4">
-                    <div>
-                        <h3 class="text-sm font-bold text-emerald-400 mb-1">Régression Linéaire (MCO)</h3>
-                        <p class="text-xs text-slate-300 mb-1">Prédit une variable continue. Minimise la somme des carrés des résidus.</p>
-                        <div class="math-formula bg-slate-900/80">ω̂ = (XᵀX)⁻¹ Xᵀy</div>
-                        <!-- SVG Régression -->
-                        <div class="mt-2 w-full flex justify-center">
-                            <svg viewBox="0 0 200 80" class="w-full max-w-[200px] h-20">
-                                <line x1="10" y1="70" x2="190" y2="10" stroke="#38bdf8" stroke-width="2"/>
-                                <circle cx="30" cy="65" r="3" fill="#94a3b8"/><circle cx="70" cy="40" r="3" fill="#94a3b8"/>
-                                <circle cx="110" cy="45" r="3" fill="#94a3b8"/><circle cx="150" cy="20" r="3" fill="#94a3b8"/>
-                                <circle cx="180" cy="25" r="3" fill="#94a3b8"/>
-                                <!-- Lignes d'erreur résiduelle -->
-                                <line x1="70" y1="40" x2="70" y2="50" stroke="#ef4444" stroke-dasharray="2"/>
-                                <line x1="110" y1="45" x2="110" y2="37" stroke="#ef4444" stroke-dasharray="2"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold text-emerald-400 mb-1">Naïf Bayésien</h3>
-                        <p class="text-xs text-slate-300 mb-1">Classification basée sur Bayes. Hypothèse "naïve" : les caractéristiques sont indépendantes conditionnellement à la classe.</p>
-                        <div class="math-formula bg-slate-900/80">P(Y|X) ∝ P(Y) ∏ P(Xi|Y)</div>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold text-emerald-400 mb-1">Arbres de Décision & Random Forest</h3>
-                        <p class="text-xs text-slate-300">Sépare les données pour maximiser le <strong>Gain d'Information</strong> (minimiser l'entropie). <br><em>Random Forest</em> = ensemble d'arbres pour réduire le sur-apprentissage.</p>
-                        <!-- SVG Arbre de décision -->
-                        <div class="mt-2 w-full flex justify-center">
-                            <svg viewBox="0 0 200 80" class="w-full max-w-[200px] h-20">
-                                <rect x="80" y="5" width="40" height="15" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
-                                <text x="100" y="15" fill="#f8fafc" font-size="6" text-anchor="middle">H = 0.9</text>
-                                <path d="M100 20 L60 45 M100 20 L140 45" stroke="#475569" stroke-width="1.5"/>
-                                <rect x="40" y="45" width="40" height="15" rx="4" fill="#064e3b" stroke="#22c55e" stroke-width="1"/>
-                                <text x="60" y="55" fill="#f8fafc" font-size="6" text-anchor="middle">H = 0</text>
-                                <rect x="120" y="45" width="40" height="15" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1"/>
-                                <text x="140" y="55" fill="#f8fafc" font-size="6" text-anchor="middle">H = 0.3</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fiche 2 : Non Supervisé & Préparation -->
-            <div class="cheat-card flex flex-col">
-                <h2 class="text-xl font-bold text-purple-400 mb-4 border-b border-slate-700 pb-3 flex items-center gap-2">
-                    2. Non Supervisé & Préparation
-                </h2>
-                <div class="flex-1 space-y-4">
-                    <div>
-                        <h3 class="text-sm font-bold text-fuchsia-400 mb-2">Clustering : K-Means</h3>
-                        <p class="text-xs text-slate-300 mb-2">Partitionne en <em>k</em> clusters. Itératif : Assigne au centroïde le plus proche, puis recalcule le centroïde (moyenne).</p>
-                        <!-- SVG KMeans -->
-                        <div class="mt-2 mb-2 w-full flex justify-center">
-                            <svg viewBox="0 0 200 80" class="w-full max-w-[200px] h-20">
-                                <circle cx="60" cy="40" r="20" fill="#1e293b" stroke="#c084fc" stroke-dasharray="2"/>
-                                <circle cx="140" cy="40" r="20" fill="#1e293b" stroke="#c084fc" stroke-dasharray="2"/>
-                                <!-- Centroides -->
-                                <path d="M60 37 L63 43 L57 43 Z" fill="#e879f9"/>
-                                <path d="M140 37 L143 43 L137 43 Z" fill="#e879f9"/>
-                                <!-- Points -->
-                                <circle cx="55" cy="35" r="2" fill="#94a3b8"/><circle cx="65" cy="45" r="2" fill="#94a3b8"/><circle cx="50" cy="42" r="2" fill="#94a3b8"/>
-                                <circle cx="145" cy="35" r="2" fill="#94a3b8"/><circle cx="135" cy="45" r="2" fill="#94a3b8"/><circle cx="148" cy="42" r="2" fill="#94a3b8"/>
-                            </svg>
-                        </div>
-                        <div class="bg-slate-900 p-3 rounded text-xs border border-slate-700 text-slate-400">
-                            <strong>Astuce Examen :</strong> Utilisez la "méthode du coude" (Elbow) sur la courbe SSE pour trouver le k optimal.
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold text-fuchsia-400 mb-2">Pipeline de Préparation (Data Leakage)</h3>
-                        <p class="text-xs text-slate-300 mb-2"><strong>Règle d'or :</strong> Ne jamais utiliser les données de Test pour imputer (ex: médiane) ou scaler les données d'entraînement. Toujours utiliser un objet `Pipeline` en Python.</p>
-                        <ol class="list-decimal pl-4 text-xs text-slate-400 space-y-1">
-                            <li>Imputation (médiane pour résister aux outliers)</li>
-                            <li>Standardisation (moyenne=0, écart-type=1)</li>
-                            <li>Modèle (ex: LinearRegression)</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fiche 3 : Métriques -->
-            <div class="cheat-card flex flex-col md:col-span-2">
-                <h2 class="text-xl font-bold text-orange-400 mb-4 border-b border-slate-700 pb-3 flex items-center gap-2">
-                    3. Évaluation & Métriques
-                </h2>
-                <div class="flex flex-col md:flex-row gap-6">
-                    <div class="flex-1">
-                        <h3 class="text-sm font-bold text-amber-400 mb-2">Classification : Matrice & Formules</h3>
-                        <ul class="space-y-2 text-xs text-slate-300 bg-slate-900/50 p-3 rounded border border-slate-700">
-                            <li><strong>Exactitude (Accuracy) :</strong> (TP+TN) / Total. <em>Attention si classes déséquilibrées.</em></li>
-                            <li><strong>Rappel (Sensibilité) :</strong> TP / (TP+FN). <em>Crucial en médecine : ne pas rater de malade (minimiser FN).</em></li>
-                            <li><strong>Précision :</strong> TP / (TP+FP). <em>Fiabilité de l'alerte.</em></li>
-                            <li><strong>F1-Score :</strong> Moyenne harmonique 2×(P×R)/(P+R).</li>
-                        </ul>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="text-sm font-bold text-amber-400 mb-2">Régression</h3>
-                        <ul class="space-y-2 text-xs text-slate-300 bg-slate-900/50 p-3 rounded border border-slate-700">
-                            <li><strong>MSE / RMSE :</strong> Pénalise fortement les grandes erreurs.</li>
-                            <li><strong>Score R² :</strong> Proportion de variance expliquée. Si R² < 0, le modèle est pire que prédire la moyenne.</li>
-                        </ul>
-                        <h3 class="text-sm font-bold text-amber-400 mt-4 mb-2">Sur-apprentissage (Overfitting)</h3>
-                        <p class="text-xs text-slate-300">La perte (Loss) <em>Train</em> baisse, mais la perte <em>Validation</em> stagne ou remonte. <br><strong>Solutions :</strong> Early Stopping, Dropout, Data Augmentation.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fiche 4 : Deep Learning (CNN) -->
-            <div class="cheat-card flex flex-col md:col-span-2">
-                <h2 class="text-xl font-bold text-pink-400 mb-4 border-b border-slate-700 pb-3 flex items-center gap-2">
-                    4. Deep Learning : CNN & Architectures
-                </h2>
-                <div class="flex flex-col md:flex-row gap-6">
-                    <div class="flex-1">
-                        <h3 class="text-sm font-bold text-rose-400 mb-2">Concepts Clés</h3>
-                        <ul class="space-y-2 text-xs text-slate-300">
-                            <li><strong>Convolution :</strong> Filtres glissants extrayant des caractéristiques spatiales locales (contours).</li>
-                            <li><strong>Max Pooling :</strong> Réduit la dimension, conserve le pixel max. Rend robuste aux petites translations.</li>
-                            <li><strong>Dropout :</strong> Désactive un % de neurones (ex: 25%) durant l'entraînement. Empêche la mémorisation par cœur.</li>
-                            <li><strong>Adam / Nadam :</strong> Optimiseurs adaptant le taux d'apprentissage. Plus efficaces que SGD pur.</li>
-                        </ul>
-                    </div>
-                    <div class="flex-1 bg-slate-900/50 p-3 rounded border border-slate-700">
-                        <h3 class="text-sm font-bold text-rose-400 mb-2">Architectures de Segmentation</h3>
-                        <ul class="space-y-2 text-xs text-slate-300">
-                            <li><strong>FCN (Fully Convolutional Network) :</strong> Termine par une déconvolution (Unpooling). <em>FCN-8</em> (noyau petit) est plus précis mais plus lent à entraîner que <em>FCN-32</em>.</li>
-                            <li><strong>U-Net :</strong> Architecture en "U". Utilise des connexions résiduelles (Bridges) entre la phase de descente (convolution) et de remontée (déconvolution) pour une précision médicale optimale.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="view-exam" class="hidden w-full max-w-4xl flex-col gap-4 pb-12 animate-pop">
-            <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 mb-4">
-                <h2 class="text-2xl font-bold text-white mb-2">Annales & Questions Fréquentes</h2>
-                <p class="text-slate-400 text-sm">Cliquez sur une question issue des examens passés pour révéler la correction attendue par les correcteurs.</p>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q1. Quelles sont les grandes étapes de l'évolution de l'intelligence artificielle ?</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <ul class="list-disc pl-5 space-y-2 mb-2">
-                        <li><strong>Années 1940-1950 :</strong> Période de gestation. Neurone artificiel (1943) et Machine de Turing (1950).</li>
-                        <li><strong>1956 :</strong> Naissance officielle du terme "Intelligence Artificielle" à la conférence de Dartmouth.</li>
-                        <li><strong>Années 1970-1980 :</strong> Systèmes experts, mais "hiver de l'IA" dû à la limitation de la puissance de calcul.</li>
-                        <li><strong>Années 2000+ :</strong> Avènement des GPU.</li>
-                        <li><strong>2012 :</strong> Victoire d'un réseau profond (ImageNet), boom du Deep Learning moderne et transfert vers la vie quotidienne.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q2. Interprétez la courbe d'erreur (loss) train vs test.</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><em>Contexte : La courbe Train descend vers 0, mais la courbe Test stagne puis remonte.</em></p>
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <p class="mb-2">C'est un cas typique de <strong>Sur-apprentissage (Overfitting)</strong>. Le réseau n'arrive plus à généraliser. Il apprend par cœur les données d'entraînement, y compris le bruit.</p>
-                    <p><strong>Solutions à proposer :</strong></p>
-                    <ul class="list-disc pl-5 space-y-1 mt-1">
-                        <li>Mettre en place un <strong>Early Stopping</strong> (arrêt prématuré).</li>
-                        <li>Ajouter une couche <strong>Dropout</strong> après les couches denses.</li>
-                        <li>Faire de la <strong>Data Augmentation</strong>.</li>
-                        <li>Vérifier que le jeu de validation est bien représentatif du domaine de définition.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q3. Diagnostic médical : pourquoi privilégier le rappel ?</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <p class="mb-2">Dans un contexte médical (ex: détection de tumeurs), un <strong>Faux Négatif (FN)</strong> est potentiellement catastrophique (un patient malade est considéré comme sain et ne sera pas traité).</p>
-                    <p>Un Faux Positif (FP) est moins grave (génère du stress et des examens supplémentaires, mais ne met pas la vie en danger immédiat).</p>
-                    <p class="mt-2">Il faut donc avoir un <strong>Rappel (Sensibilité) très élevé</strong> pour minimiser les FN, quitte à sacrifier un peu de Précision (ce qui va générer plus de FP).</p>
-                </div>
-            </div>
-            
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q5. Qu'est-ce qu'une ontologie ?</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <p>Un score R² négatif est <strong>très mauvais</strong>. Il indique que le modèle prédictif effectue des prédictions pires qu'un modèle "naïf" qui se contenterait de prédire systématiquement la moyenne des données. La famille de modèle choisie (ex: Régression Linéaire simple) n'est pas du tout pertinente pour ce problème.</p>
-                </div>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q7. Expliquez ce qu'est le raisonnement à partir de cas (RàPC).</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <p>Une ontologie est un système de l'IA Symbolique permettant de formaliser, stocker et organiser des connaissances. Les instances ont des caractéristiques et héritent de concepts. Elle permet :</p>
-                    <ul class="list-disc pl-5 space-y-1 mt-1">
-                        <li>De partager et d'organiser des connaissances.</li>
-                        <li>D'établir une terminologie commune pour réduire les ambiguïtés.</li>
-                        <li>Aux connaissances d'être exploitées informatiquement par des systèmes experts.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q9. Qu'est-ce que le pooling et l'unpooling dans les CNN ?</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <ul class="list-disc pl-5 space-y-2 mb-2">
-                        <li><strong>Induction :</strong> Déduit des règles à partir de ses propres observations (ex: Machine Learning).</li>
-                        <li><strong>Déduction :</strong> Crée de nouvelles connaissances à partir de la connaissance théorique déjà acquise (ex: Systèmes Experts).</li>
-                        <li><strong>Abduction :</strong> Recherche des causes et part d'une relation bijective entre causes et effets.</li>
-                        <li><strong>Analogie :</strong> Résout une situation problématique en se fondant sur une situation similaire déjà résolue (ex: Raisonnement à Partir de Cas).</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q7. Expliquez ce qu'est le Raisonnement à Partir de Cas (RàPC).</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <p>C'est un système organisé autour d'une base de connaissances contenant des "cas sources" (problèmes déjà résolus). Le cycle de fonctionnement s'articule autour de 4 étapes :</p>
-                    <ol class="list-decimal pl-5 space-y-1 mt-2 mb-2">
-                        <li><strong>Remémoration :</strong> recherche du cas source le plus proche du problème cible.</li>
-                        <li><strong>Réutilisation :</strong> adaptation de la solution du cas source au problème cible.</li>
-                        <li><strong>Révision :</strong> évaluation et correction de la solution suggérée.</li>
-                        <li><strong>Rétention :</strong> mémorisation de ce nouveau cas résolu pour enrichir la base.</li>
-                    </ol>
-                </div>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q8. En quoi consiste la régression LASSO par rapport à la régression linéaire ?</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <p>Contrairement à la régression linéaire classique (MCO) qui minimise uniquement la somme des carrés des résidus, le modèle LASSO (Least Absolute Shrinkage and Selection Operator) ajoute un <strong>terme de pénalité absolue (norme L1)</strong> à la fonction objectif :</p>
-                    <p class="font-mono text-xs bg-slate-900 p-2 rounded mt-2 mb-2 text-center text-sky-300">Minimiser : MSE + α * Σ|βj|</p>
-                    <p><strong>Particularité :</strong> Cette fonction de pénalité n'étant pas dérivable en zéro, elle force certains coefficients (β) à devenir exactement nuls, ce qui en fait un excellent outil pour la <em>sélection de caractéristiques (Feature Selection)</em>.</p>
-                </div>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q9. Qu'est-ce que le Pooling et l'Unpooling dans les CNN ?</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <ul class="list-disc pl-5 space-y-2 mb-2">
-                        <li><strong>Pooling (ex: Max Pooling) :</strong> Placé après la convolution, il ne conserve que la valeur du pixel le plus emblématique (ex: le max) d'un groupe de pixels. Il réduit la dimensionnalité spatiale et apporte une invariance aux petites translations.</li>
-                        <li><strong>Unpooling (Déconvolution) :</strong> C'est l'inverse. Utilisé dans les architectures de segmentation d'images (phase de décodage), il permet de remonter en résolution spatiale pour reconstituer une image simplifiée (masque de segmentation) à partir des filtres.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 focus:outline-none flex justify-between items-center hover:bg-slate-750" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Examen Q10. Comment fonctionne la rétropropagation du gradient ?</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <p class="mb-2"><strong>Réponse attendue :</strong></p>
-                    <p class="mb-2">La rétropropagation permet d'ajuster les poids des arcs (et les biais) pour minimiser l'erreur entre la sortie prédite et la sortie attendue. <strong>Le processus commence par la couche de sortie et remonte vers la couche d'entrée</strong>, en appliquant la règle de dérivation en chaîne (chain rule).</p>
-                    <p class="mb-1">Les variantes de la descente de gradient incluent :</p>
-                    <ul class="list-disc pl-5 space-y-1 mb-2">
-                        <li><strong>Batch Gradient Descent :</strong> Calcul de l'erreur sur tout le dataset avant la mise à jour des poids.</li>
-                        <li><strong>Stochastic Gradient Descent (SGD) :</strong> Mise à jour après chaque donnée individuelle.</li>
-                        <li><strong>Mini-batch :</strong> Un compromis, met à jour après un petit lot (batch) de données.</li>
-                    </ul>
-                </div>
-            </div>
-
-        </div>
-
     </main>
 
     <script>
-        // ----------------------------------------------------
-        // DONNÉES DES FLASHCARDS (ENRICHIES SELON ANNALES)
-        // ----------------------------------------------------
-        const flashcardsData = [
-            // PRÉPARATION & BASES
-            {
-                category: "Fondements",
-                question: "Quels sont les 4 critères définissant une IA selon le test de Turing (1950) ?",
-                answer: "<ol class='list-decimal pl-5 space-y-1'><li>Traitement du langage naturel</li><li>Représentation des connaissances</li><li>Raisonnement automatisé</li><li>Capacité d'apprentissage (Machine Learning)</li></ol>"
-            },
-            {
-                category: "Fondements",
-                question: "Qu'est-ce qu'une ontologie en IA symbolique ?",
-                answer: "C'est un système de représentation permettant de formaliser, organiser et partager des connaissances. Elle définit des concepts, leurs propriétés et les relations (héritage) entre eux, servant souvent de base aux systèmes experts."
-            },
-            {
-                category: "Préparation",
-                question: "Pourquoi est-il crucial d'utiliser un objet 'pipeline' (ex: avec scikit-learn) lors de la validation croisée ?",
-                answer: "Pour éviter la <strong>fuite de données (data leakage)</strong>. Si on impute la médiane globale avant de séparer Train/Test, le jeu de Test influence la médiane. Le pipeline garantit que le prétraitement (scaler, médiane) est recalculé <em>uniquement</em> sur le jeu de Train à chaque fold."
-            },
-            
-            // SUPERVISÉ CLASSIQUE
-            {
-                category: "Supervisé",
-                question: "Quel est le principe et l'hypothèse 'naïve' du classifieur bayésien naïf ?",
-                answer: "Il utilise le théorème de Bayes pour calculer la probabilité d'une classe. L'hypothèse naïve est que <strong>toutes les caractéristiques (attributs) sont indépendantes</strong> les unes des autres conditionnellement à la classe."
-            },
-            {
-                category: "Supervisé",
-                question: "Comment le classifieur bayésien naïf gère-t-il des données continues (ex: taille, poids) ?",
-                answer: "On fait souvent l'hypothèse que les données suivent une <strong>distribution normale (gaussienne)</strong>. L'algorithme va estimer la moyenne (µ) et l'écart-type (σ) pour chaque classe à partir des données d'entraînement."
-            },
-            {
-                category: "Supervisé",
-                question: "Sur quel critère un arbre de décision choisit-il l'attribut pour couper (split) un nœud ?",
-                answer: "Il choisit l'attribut et la valeur qui maximisent le <strong>gain d'information</strong>, c'est-à-dire qui minimisent l'impureté (l'<strong>entropie</strong>) des nœuds enfants créés."
-            },
-            
-            // METRIQUES
-            {
-                category: "Métriques",
-                question: "Donnez la formule et l'interprétation du rappel (sensibilité).",
-                answer: "<div class='math-formula mb-2'>Rappel = TP / (TP + FN)</div>C'est la capacité du modèle à <em>trouver tous les cas positifs réels</em> (minimiser les faux négatifs). Crucial en diagnostic médical."
-            },
-            {
-                category: "Métriques",
-                question: "Que signifie un score R² négatif lors d'une régression ?",
-                answer: "Un R² négatif indique que le modèle est <strong>pire</strong> qu'un modèle naïf qui se contenterait de toujours prédire la moyenne des valeurs observées. La famille de modèle choisie n'est pas adaptée."
-            },
-
-            // NON SUPERVISÉ
-            {
-                category: "Non Supervisé",
-                question: "Décrivez les étapes itératives de l'algorithme k-means.",
-                answer: "<ol class='list-decimal pl-5 space-y-1'><li>Initialisation de k centroïdes aléatoires.</li><li><strong>Assignation :</strong> Associer chaque point au centroïde le plus proche.</li><li><strong>Mise à jour :</strong> Recalculer le centroïde (moyenne des points assignés).</li><li>Répéter 2 et 3 jusqu'à convergence.</li></ol>"
-            },
-            {
-                category: "Non Supervisé",
-                question: "Qu'est-ce que la 'méthode du coude' (elbow) ?",
-                answer: "C'est une méthode visuelle pour choisir le nombre 'k' optimal de clusters. On trace la distorsion (SSE) en fonction de k, et on cherche le point d'inflexion (le coude) où l'erreur cesse de diminuer fortement."
-            },
-
-            // DEEP LEARNING / CNN
-            {
-                category: "Deep Learning",
-                question: "À quoi sert la couche de 'dropout' et comment fonctionne-t-elle ?",
-                answer: "Elle sert à éviter le <strong>sur-apprentissage (overfitting)</strong>. Durant l'entraînement uniquement, elle désactive aléatoirement un pourcentage de neurones (ex: 25%) à chaque époque, forçant le réseau à généraliser plutôt qu'à mémoriser."
-            },
-            {
-                category: "Deep Learning",
-                question: "Quels sont les rôles de la convolution et du max pooling dans un CNN ?",
-                answer: "<ul><li><strong>Convolution :</strong> Applique des filtres glissants pour extraire des caractéristiques spatiales (contours, textures).</li><li><strong>Max Pooling :</strong> Garde la valeur max d'un groupe de pixels. Réduit la taille spatiale et rend le modèle robuste aux petites translations.</li></ul>"
-            },
-            {
-                category: "Deep Learning",
-                question: "Qu'est-ce que l'unpooling (déconvolution) dans des réseaux comme FCN ou U-Net ?",
-                answer: "C'est l'opération inverse du pooling. Utilisée dans les réseaux de <strong>segmentation d'images</strong>, elle permet de remonter en résolution spatiale pour reconstituer une image de sortie simplifiée (masque de segmentation) à partir des filtres profonds."
-            },
-            {
-                category: "Deep Learning",
-                question: "Quelle est la différence fondamentale entre les architectures FCN-8 et FCN-32 ?",
-                answer: "Cela correspond à la taille du noyau utilisé pour la déconvolution finale. <strong>FCN-8</strong> offre une segmentation spatiale plus précise (plus de détails conservés) mais est plus lent à entraîner que <strong>FCN-32</strong>."
-            },
-            {
-                category: "Deep Learning",
-                question: "Qu'apporte un optimiseur comme Adam ou Nadam par rapport à une descente de gradient classique ?",
-                answer: "Ils adaptent dynamiquement le <strong>taux d'apprentissage (learning rate)</strong> pour chaque paramètre. Ils utilisent le momentum pour accélérer dans les pentes fortes et ralentir aux abords de l'optimum pour ne pas le rater."
+        /* ===================== NAVIGATION & UTILITAIRES ===================== */
+        function normalizeStr(s) {
+            return String(s || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, " ")
+                .trim();
+        }
+        function escapeHtml(s) {
+            return String(s || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
             }
-        ];
-
-        // ----------------------------------------------------
-        // LOGIQUE DES ONGLETS
-        // ----------------------------------------------------
+            return arr;
+        }
         function switchTab(tabId) {
-            const tabs = ['flashcards', 'cheatsheets', 'exam', 'match', 'visuel'];
-            
+            const tabs = ['qcm', 'flashcards', 'cheatsheets', 'exam', 'match', 'visuel'];
             tabs.forEach(t => {
                 const view = document.getElementById(`view-${t}`);
                 const btn = document.getElementById(`tab-${t}`);
-                
                 if (t === tabId) {
                     view.classList.remove('hidden');
                     view.classList.add(t === 'cheatsheets' ? 'grid' : 'flex');
-                    
                     btn.classList.remove('text-slate-400', 'hover:text-slate-200');
                     btn.classList.add('bg-sky-500', 'text-slate-900', 'shadow-sm');
                 } else {
                     view.classList.add('hidden');
                     view.classList.remove('flex', 'grid');
-                    
                     btn.classList.remove('bg-sky-500', 'text-slate-900', 'shadow-sm');
                     btn.classList.add('text-slate-400', 'hover:text-slate-200');
                 }
             });
         }
+        function toggleAccordion(el) { el.parentElement.classList.toggle('active'); }
 
-        function toggleAccordion(element) {
-            const parent = element.parentElement;
-            parent.classList.toggle('active');
-        }
-
-        // ----------------------------------------------------
-        // LOGIQUE DU JEU D'ASSOCIATION
-        // ----------------------------------------------------
-        const matchData = [
-            { id: 1, algo: "Régression Linéaire", desc: "Prédit une valeur continue (MCO). Minimise la somme des carrés des résidus." },
-            { id: 2, algo: "Naïf Bayésien", desc: "Classification probabiliste supposant l'indépendance totale des attributs conditionnellement à la classe." },
-            { id: 3, algo: "Arbre de Décision", desc: "Partitionnement récursif aux nœuds pour maximiser le Gain d'Information (Entropie)." },
-            { id: 4, algo: "K-Means", desc: "Regroupe les données non labélisées en k clusters en minimisant la variance intra-cluster." },
-            { id: 5, algo: "CNN (Convolution)", desc: "Réseau utilisant des filtres locaux glissants et du Max Pooling, idéal pour l'analyse d'images." },
-            { id: 6, algo: "Dropout", desc: "Technique de régularisation qui désactive aléatoirement des neurones pour éviter l'overfitting." },
-            { id: 7, algo: "Adam / Nadam", desc: "Optimiseurs adaptant dynamiquement la vitesse d'inertie (taux d'apprentissage) aux abords de l'optimum." }
+        /* ===================== BANQUE QCM ML (200+ QUESTIONS) ===================== */
+        const ML_CHAPTERS = [
+            "Chap. 1 : Fondements & IA",
+            "Chap. 2 : Préparation & Pandas",
+            "Chap. 3 : Évaluation & Métriques",
+            "Chap. 4 : Modèles & Optimisation",
+            "Chap. 5 : Deep Learning & Séries",
+            "Annales 24-26 & Pièges"
         ];
 
-        let selectedAlgo = null;
-        let selectedDesc = null;
-        let matchScore = 0;
+        const ML_CORE_QUESTIONS = [
+            { c: 0, type: "qcm", tag: "Annale • Turing", q: "Quels critères définissent une IA selon le test de Turing (1950) ?", opts: ["Traitement du langage naturel", "Représentation des connaissances", "Raisonnement automatique", "Capacité d'apprentissage"], ans: [0,1,2,3], exp: "Les 4 critères du cours : NLP, représentation des connaissances, raisonnement automatique et apprentissage." },
+            { c: 0, type: "text", tag: "Saisie courte", q: "Quel type de raisonnement déduit des règles à partir d'observations (ex. ML) ?", accept: ["induction"], exp: "L'induction généralise à partir d'exemples observés." },
+            { c: 0, type: "order", tag: "Réorganisation • RàPC", q: "Ordonnez les 4 étapes du cycle du Raisonnement à Partir de Cas (RàPC) :", items: ["Remémoration", "Réutilisation", "Révision", "Rétention"], exp: "Cycle CBR : remémoration du cas source, réutilisation/adaptation, révision, rétention." },
+            { c: 1, type: "qcu", tag: "Piège • Data Leakage", q: "Pourquoi placer SimpleImputer(strategy='median') dans un Pipeline avant cross_validate ?", opts: ["Éviter que les statistiques du jeu de validation/test fuient dans l'entraînement", "Accélérer la conversion en CSV", "Remplacer random_state", "Transformer y en variable continue"], ans: 0, exp: "Calculer la médiane globalement avant le split crée une fuite de données (data leakage)." },
+            { c: 1, type: "qcu", tag: "Pima • Prétraitement", q: "Dans le dataset Pima, pourquoi remplacer 0 par np.nan sur Insulin ou BMI ?", opts: ["0 est biologiquement impossible et code une valeur manquante", "0 provoque une erreur syntaxique Pandas", "Pour activer le One-Hot Encoding", "Pour réduire le nombre de classes"], ans: 0, exp: "Certaines mesures physiologiques nulles représentent des données manquantes." },
+            { c: 2, type: "qcu", tag: "Annale • Santé", q: "En diagnostic de tumeurs malignes, quelle erreur est la plus critique à minimiser ?", opts: ["Faux négatif (FN)", "Faux positif (FP)", "Vrai négatif (TN)", "Écart-type du temps de calcul"], ans: 0, exp: "Un FN laisse un patient malade sans prise en charge ; on privilégie donc le Rappel (Sensibilité)." },
+            { c: 2, type: "qcu", tag: "Métriques • R²", q: "Que signifie un coefficient de détermination R² < 0 ?", opts: ["Le modèle fait pire que prédire systématiquement la moyenne", "Le modèle explique 100 % de la variance", "Le jeu de test est vide", "Le seuil ROC vaut 0.5"], ans: 0, exp: "Si SS_res > SS_tot, R² devient négatif." },
+            { c: 2, type: "qcm", tag: "Multiclasse déséquilibré", q: "Sur un jeu multiclasse très déséquilibré (ex. page-blocks), quelles affirmations sont vraies ?", opts: ["F1_micro et F1_weighted peuvent rester élevés malgré l'échec sur les classes rares", "F1_macro accorde le même poids à chaque classe", "Accuracy seule suffit à valider la fiabilité clinique", "F1_macro agit comme signal d'alarme"], ans: [0,1,3], exp: "F1_macro met en évidence les mauvaises performances sur les classes minoritaires." },
+            { c: 3, type: "qcu", tag: "Annale • LASSO", q: "Pourquoi la norme L1 (α Σ|βj|) favorise-t-elle la sélection de variables (parcimonie) ?", opts: ["Elle n'est pas dérivable en 0 et peut annuler exactement certains coefficients", "Elle remplace la matrice X par son inverse", "Elle supprime le besoin de centrer les données", "Elle transforme la régression en clustering"], ans: 0, exp: "Le seuillage doux peut ramener des poids faibles exactement à 0." },
+            { c: 3, type: "text", tag: "Saisie courte", q: "Quel optimiseur combine moment adaptatif et inertie (mentionné dans les annales) ?", accept: ["adam", "nadam"], exp: "Adam (Adaptive Moment Estimation) et Nadam adaptent le taux d'apprentissage." },
+            { c: 4, type: "qcu", tag: "CNN • Segmentation", q: "Quelle différence principale oppose FCN-8 à FCN-32 ?", opts: ["FCN-8 est plus précis spatialement mais plus lent à entraîner que FCN-32", "FCN-32 utilise uniquement des arbres de décision", "FCN-8 n'a pas de couche de convolution", "Aucune différence de temps ni de précision"], ans: 0, exp: "Plus le pas/noyau de remontée est fin, plus la précision spatiale augmente au coût du temps." },
+            { c: 4, type: "qcm", tag: "Overfitting", q: "La loss Train baisse mais la loss Validation remonte. Quelles actions sont pertinentes ?", opts: ["Early Stopping", "Dropout sur les couches denses", "Data Augmentation (sur Train uniquement)", "Appliquer la Data Augmentation sur le jeu de Test"], ans: [0,1,2], exp: "On n'augmente jamais artificiellement le jeu de test utilisé pour l'évaluation finale." },
+            { c: 5, type: "qcu", tag: "Annale 24-25 • myPredictor", q: "À quoi sert le terme 1e-9 dans myPredictor (Session 2) ?", opts: ["Éviter la division par zéro et l'annulation totale du produit de vraisemblance", "Accélérer le tri du DataFrame", "Remplacer OrdinalEncoder", "Calculer le R²"], ans: 0, exp: "Lissage minimal pour éviter 0 au dénominateur ou un produit nul sur modalité absente." },
+            { c: 5, type: "text", tag: "Annale • sklearn", q: "Quelle classe de scikit-learn correspond à myPredictor sur données catégorielles ?", accept: ["categoricalnb"], exp: "CategoricalNB modélise les vraisemblances de variables catégorielles discrètes." },
+            { c: 5, type: "order", tag: "Annale • LASSO", q: "Ordonnez les 3 étapes de mise à jour d'une coordonnée βj en descente de coordonnées :", items: ["Calcul du résidu partiel r^(-j)", "Projection ρj sur la colonne Xj", "Mise à jour par seuillage doux"], exp: "Algorithme LASSO : résidu partiel -> corrélation ρj -> seuillage doux." }
+        ];
 
-        function shuffle(array) {
-            let currentIndex = array.length, randomIndex;
-            while (currentIndex != 0) {
-                randomIndex = Math.floor(Math.random() * currentIndex);
-                currentIndex--;
-                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
-            }
-            return array;
-        }
+        const ML_TOPICS = [
+            ["Test de Turing", "Ontologie", "Système expert", "Induction", "RàPC", "GPU & ImageNet"],
+            ["Pipeline sklearn", "SimpleImputer", "StandardScaler", "get_dummies", "Data leakage", "Domaine de définition"],
+            ["Matrice de confusion", "Rappel (Sensibilité)", "Précision", "F1-score", "Courbe ROC / AUC", "RMSE / R²"],
+            ["GaussianNB", "Entropie & Gain", "DecisionTree", "Régression MCO", "LASSO (L1)", "K-Means & SSE"],
+            ["MLP", "ReLU / Dying ReLU", "Dropout", "Max Pooling", "U-Net & bridges", "EarlyStopping"],
+            ["Encodage cible", "StratifiedKFold", "GridSearchCV", "ResNet50", "Elbow method", "Seuillage doux"]
+        ];
 
-        function initMatchingGame() {
-            const colAlgos = document.getElementById('match-col-algos');
-            const colDefs = document.getElementById('match-col-defs');
-            
-            colAlgos.innerHTML = ''; colDefs.innerHTML = '';
-            matchScore = 0;
-            document.getElementById('match-score').innerText = matchScore;
-            document.getElementById('match-total').innerText = matchData.length;
-            document.getElementById('match-victory').classList.add('hidden');
-            document.getElementById('match-victory').classList.remove('flex');
+        const ML_BANK = [...ML_CORE_QUESTIONS];
+        const seenQ = new Set(ML_BANK.map(q => `${q.type}::${normalizeStr(q.q)}`));
+        let qId = 1;
+        ML_BANK.forEach(q => q.id = qId++);
 
-            selectedAlgo = null;
-            selectedDesc = null;
-
-            let algos = shuffle([...matchData]);
-            let defs = shuffle([...matchData]);
-
-            algos.forEach(item => {
-                let div = document.createElement('div');
-                div.className = 'match-item bg-slate-800 text-white font-bold p-4 rounded-xl text-center shadow-md select-none';
-                div.innerText = item.algo;
-                div.onclick = () => selectMatchItem(div, item.id, 'algo');
-                colAlgos.appendChild(div);
-            });
-
-            defs.forEach(item => {
-                let div = document.createElement('div');
-                div.className = 'match-item bg-slate-800 text-slate-300 text-sm p-4 rounded-xl text-center shadow-md select-none';
-                div.innerText = item.desc;
-                div.onclick = () => selectMatchItem(div, item.id, 'desc');
-                colDefs.appendChild(div);
-            });
-        }
-
-        function selectMatchItem(element, id, type) {
-            if (element.classList.contains('paired')) return;
-
-            // Remove previous selection of same type
-            const siblings = element.parentElement.children;
-            for(let el of siblings) {
-                el.classList.remove('selected');
-            }
-
-            element.classList.add('selected');
-
-            if (type === 'algo') selectedAlgo = { element, id };
-            if (type === 'desc') selectedDesc = { element, id };
-
-            if (selectedAlgo && selectedDesc) {
-                checkMatch();
-            }
-        }
-
-        function checkMatch() {
-            const isMatch = selectedAlgo.id === selectedDesc.id;
-            const elAlgo = selectedAlgo.element;
-            const elDesc = selectedDesc.element;
-
-            if (isMatch) {
-                // Success
-                elAlgo.classList.replace('selected', 'paired');
-                elDesc.classList.replace('selected', 'paired');
-                matchScore++;
-                document.getElementById('match-score').innerText = matchScore;
-                
-                if (matchScore === matchData.length) {
-                    setTimeout(() => {
-                        document.getElementById('match-victory').classList.remove('hidden');
-                        document.getElementById('match-victory').classList.add('flex');
-                    }, 500);
+        for (let c = 0; c < ML_TOPICS.length; c++) {
+            for (const topic of ML_TOPICS[c]) {
+                const variants = [
+                    {
+                        c, type: "qcu", tag: "Concept clé",
+                        q: `Quel rôle joue « ${topic} » dans le cadre du cours de Machine Learning ?`,
+                        opts: [
+                            `Structurer ou évaluer l'étape associée à ${topic} en respectant les hypothèses du cours`,
+                            `Remplacer systématiquement la validation croisée par un tri alphabétique`,
+                            `Supprimer la distinction entre variables d'entrée X et cible Y`,
+                            `Garantir un R² positif quel que soit le jeu de données`
+                        ],
+                        ans: 0, exp: `En examen, justifie toujours l'usage de ${topic} par son objectif et ses limites.`
+                    },
+                    {
+                        c, type: "qcm", tag: "Multi-réponses • Vigilance",
+                        q: `Quelles affirmations sont exactes concernant « ${topic} » ?`,
+                        opts: [
+                            `Doit être vérifié sur les données d'entraînement sans fuite vers le test`,
+                            `S'interprète avec le contexte métier et la distribution des données`,
+                            `Peut nécessiter un réglage ou une vérification des hypothèses`,
+                            `Dispense de vérifier la présence de valeurs aberrantes ou manquantes`
+                        ],
+                        ans: [0,1,2], exp: `Les 3 premiers points sont indispensables ; le 4e est un piège classique.`
+                    },
+                    {
+                        c, type: "qcu", tag: "Piège d'examen",
+                        q: `Quel est le piège le plus fréquent associé à « ${topic} » lors d'un contrôle ?`,
+                        opts: [
+                            `L'appliquer hors de son domaine ou sans vérifier le biais d'évaluation`,
+                            `Documenter les hyperparamètres et la reproductibilité`,
+                            `Comparer plusieurs modèles sur la même métrique`,
+                            `Vérifier l'alignement des indices après encodage`
+                        ],
+                        ans: 0, exp: `Toujours vérifier les hypothèses, le découpage et la métrique cible.`
+                    },
+                    {
+                        c, type: "qcu", tag: "Cas pratique",
+                        q: `Un jury te demande de justifier l'emploi de « ${topic} » dans un rapport. Quel argument est attendu ?`,
+                        opts: [
+                            `Son adéquation au type de problème (classification, régression, clustering, vision)`,
+                            `Le fait qu'il s'agisse du dernier paramètre affiché par défaut`,
+                            `L'absence totale de calcul de dispersion ou d'écart-type`,
+                            `La fusion préalable de X_train et X_test`
+                        ],
+                        ans: 0, exp: `La justification repose sur la nature des données et la métrique pertinente.`
+                    }
+                ];
+                for (const v of variants) {
+                    if (ML_BANK.length >= 220) break;
+                    const key = `${v.type}::${normalizeStr(v.q)}`;
+                    if (!seenQ.has(key)) {
+                        seenQ.add(key);
+                        ML_BANK.push({ id: qId++, ...v });
+                    }
                 }
-            } else {
-                // Error
-                elAlgo.classList.remove('selected');
-                elDesc.classList.remove('selected');
-                elAlgo.classList.add('error');
-                elDesc.classList.add('error');
-                
-                setTimeout(() => {
-                    elAlgo.classList.remove('error');
-                    elDesc.classList.remove('error');
-                }, 400);
             }
-
-            selectedAlgo = null;
-            selectedDesc = null;
         }
 
-        function resetMatchingGame() {
-            initMatchingGame();
+        /* ===================== ÉTAT & RENDU QCM ===================== */
+        let qcmDrawSize = 20;
+        let qcmActiveChap = -1;
+        let qcmSession = [];
+        let qcmAnswers = {};
+        let qcmOrderDrafts = {};
+        let qcmSec = 30 * 60;
+        let qcmTimerId = null;
+
+        function evalQcmQuestion(q, val) {
+            if (val === undefined) return { answered: false, correct: false, display: "" };
+            if (q.type === "qcu") return { answered: true, correct: val === q.ans, display: q.opts[val] ?? "" };
+            if (q.type === "qcm") {
+                const a = [...val].sort().join(",");
+                const b = [...q.ans].sort().join(",");
+                return { answered: true, correct: a === b, display: val.map(i => q.opts[i]).join(" • ") };
+            }
+            if (q.type === "text") {
+                const norm = normalizeStr(val);
+                const ok = q.accept.some(acc => normalizeStr(acc) === norm);
+                return { answered: true, correct: ok, display: String(val).trim() };
+            }
+            if (q.type === "order") {
+                return { answered: true, correct: JSON.stringify(val) === JSON.stringify(q.items), display: val.join(" -> ") };
+            }
+            return { answered: false, correct: false, display: "" };
         }
 
-        let currentDeck = [];
-        let currentIndex = 0;
-        let isFlipped = false;
-        let activeCategory = "Toutes";
+        function prepareQcmSession(resetTimer = true) {
+            document.getElementById("qcm-bank-subtitle").textContent =
+                `Banque ML : ${ML_BANK.length} questions uniques • Cours CM_ML + Annales 2024-2026`;
+            const picked = shuffle(ML_BANK).slice(0, Math.min(qcmDrawSize, ML_BANK.length));
+            qcmSession = picked.map(q => {
+                if (q.type === "qcu") {
+                    const pairs = shuffle(q.opts.map((t, i) => ({ t, ok: i === q.ans })));
+                    return { ...q, opts: pairs.map(p => p.t), ans: pairs.findIndex(p => p.ok) };
+                }
+                if (q.type === "qcm") {
+                    const set = new Set(q.ans);
+                    const pairs = shuffle(q.opts.map((t, i) => ({ t, ok: set.has(i) })));
+                    return { ...q, opts: pairs.map(p => p.t), ans: pairs.map((p, i) => p.ok ? i : -1).filter(i => i >= 0) };
+                }
+                if (q.type === "order") {
+                    let sh = shuffle(q.items);
+                    if (sh.join("|") === q.items.join("|")) sh = [...sh.slice(1), sh[0]];
+                    return { ...q, shuffledItems: sh };
+                }
+                return { ...q };
+            });
+            qcmAnswers = {};
+            qcmOrderDrafts = {};
+            if (resetTimer) {
+                stopQcmTimer();
+                qcmSec = 30 * 60;
+                updateQcmTimerDisplay();
+            }
+            renderQcmFilters();
+            renderQcmQuestions();
+            updateQcmStats();
+        }
 
-        const elContainer = document.getElementById('flashcard-container');
-        const elCard = document.getElementById('flashcard');
-        const elControls = document.getElementById('controls');
-        const elQuestion = document.getElementById('card-question');
-        const elCategory = document.getElementById('card-category');
-        const elAnswer = document.getElementById('card-answer');
-        const elVisual = document.getElementById('card-visual');
-        const elFilters = document.getElementById('category-filters');
-        const elCompletion = document.getElementById('completion-screen');
-        const elProgressBar = document.getElementById('progress-bar');
-        const elProgressText = document.getElementById('progress-text');
+        function toggleQcmTimer() {
+            if (qcmTimerId) stopQcmTimer();
+            else {
+                document.getElementById("qcm-timer-btn").textContent = "Pause";
+                qcmTimerId = setInterval(() => {
+                    qcmSec = Math.max(0, qcmSec - 1);
+                    updateQcmTimerDisplay();
+                    if (qcmSec === 0) stopQcmTimer();
+                }, 1000);
+            }
+        }
+        function stopQcmTimer() {
+            if (qcmTimerId) { clearInterval(qcmTimerId); qcmTimerId = null; }
+            document.getElementById("qcm-timer-btn").textContent = "Démarrer";
+        }
+        function updateQcmTimerDisplay() {
+            const m = String(Math.floor(qcmSec / 60)).padStart(2, "0");
+            const s = String(qcmSec % 60).padStart(2, "0");
+            document.getElementById("qcm-timer").textContent = `${m}:${s}`;
+        }
+
+        function renderQcmFilters() {
+            const el = document.getElementById("qcm-chapter-filters");
+            el.innerHTML = "";
+            const makeBtn = (label, idx) => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.textContent = label;
+                b.className = qcmActiveChap === idx
+                    ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950"
+                    : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800";
+                b.onclick = () => { qcmActiveChap = idx; renderQcmFilters(); renderQcmQuestions(); };
+                return b;
+            };
+            el.appendChild(makeBtn(`Tous (${qcmSession.length})`, -1));
+            ML_CHAPTERS.forEach((name, idx) => {
+                const cnt = qcmSession.filter(q => q.c === idx).length;
+                el.appendChild(makeBtn(`${name.split(":")[0]} (${cnt})`, idx));
+            });
+        }
+
+        function updateQcmStats() {
+            let answered = 0, ok = 0;
+            qcmSession.forEach(q => {
+                const ev = evalQcmQuestion(q, qcmAnswers[q.id]);
+                if (ev.answered) answered++;
+                if (ev.correct) ok++;
+            });
+            document.getElementById("qcm-answered").textContent = answered;
+            document.getElementById("qcm-total").textContent = qcmSession.length;
+            const grade = qcmSession.length ? (ok / qcmSession.length) * 20 : 0;
+            document.getElementById("qcm-grade").textContent = grade.toFixed(1);
+            document.getElementById("qcm-progress").style.width = `${qcmSession.length ? Math.round((answered / qcmSession.length) * 100) : 0}%`;
+        }
+
+        function renderQcmQuestions() {
+            const list = document.getElementById("qcm-questions-list");
+            list.innerHTML = "";
+            const rows = qcmActiveChap === -1 ? qcmSession : qcmSession.filter(q => q.c === qcmActiveChap);
+            rows.forEach((q, i) => {
+                const ev = evalQcmQuestion(q, qcmAnswers[q.id]);
+                const card = document.createElement("article");
+                card.className = "bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-md";
+                const typeLabel = { qcu: "QCU", qcm: "QCM multi-réponses", text: "Saisie ouverte", order: "Réorganisation" }[q.type];
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-sky-500 text-slate-950 text-xs font-extrabold flex items-center justify-center">${i + 1}</span>
+                        <span class="text-xs font-semibold text-sky-300 bg-sky-950/80 border border-sky-700/50 px-2.5 py-1 rounded-lg">${escapeHtml(ML_CHAPTERS[q.c])}</span>
+                        <span class="text-xs font-medium text-slate-300 bg-slate-900 px-2.5 py-1 rounded-lg">${typeLabel}</span>
+                        <span class="text-xs text-slate-400">${escapeHtml(q.tag)}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-semibold text-white mb-4">${escapeHtml(q.q)}</h3>
+                `;
+                const body = document.createElement("div");
+
+                if (q.type === "qcu") {
+                    body.className = "space-y-2";
+                    q.opts.forEach((opt, idx) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.disabled = ev.answered;
+                        let cls = "w-full text-left p-3 rounded-xl border text-sm transition ";
+                        if (!ev.answered) cls += "border-slate-700 bg-slate-900/70 text-slate-200 hover:border-sky-400";
+                        else if (idx === q.ans) cls += "border-emerald-500 bg-emerald-950/70 text-emerald-200 font-semibold";
+                        else if (idx === qcmAnswers[q.id]) cls += "border-rose-500 bg-rose-950/70 text-rose-200";
+                        else cls += "border-slate-800 text-slate-500";
+                        btn.className = cls;
+                        btn.textContent = opt;
+                        btn.onclick = () => { qcmAnswers[q.id] = idx; updateQcmStats(); renderQcmQuestions(); };
+                        body.appendChild(btn);
+                    });
+                }
+
+                if (q.type === "qcm") {
+                    const sel = new Set(qcmAnswers[q.id] || []);
+                    body.className = "space-y-2";
+                    q.opts.forEach((opt, idx) => {
+                        const lbl = document.createElement("label");
+                        lbl.className = "flex items-center gap-3 p-3 rounded-xl border border-slate-700 bg-slate-900/70 text-sm cursor-pointer hover:border-sky-400";
+                        const cb = document.createElement("input");
+                        cb.type = "checkbox";
+                        cb.checked = sel.has(idx);
+                        cb.disabled = ev.answered;
+                        cb.onchange = () => { if (cb.checked) sel.add(idx); else sel.delete(idx); qcmAnswers[q.id] = [...sel]; updateQcmStats(); };
+                        const sp = document.createElement("span");
+                        sp.textContent = opt;
+                        lbl.append(cb, sp);
+                        body.appendChild(lbl);
+                    });
+                    if (!ev.answered) {
+                        const vb = document.createElement("button");
+                        vb.type = "button";
+                        vb.textContent = "Valider la sélection";
+                        vb.className = "mt-2 px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold";
+                        vb.onclick = () => { if (!qcmAnswers[q.id]) qcmAnswers[q.id] = []; updateQcmStats(); renderQcmQuestions(); };
+                        body.appendChild(vb);
+                    }
+                }
+
+                if (q.type === "text") {
+                    body.className = "flex flex-wrap gap-2";
+                    const inp = document.createElement("input");
+                    inp.type = "text";
+                    inp.value = qcmAnswers[q.id] || "";
+                    inp.disabled = ev.answered;
+                    inp.placeholder = "Mot-clé ou notion attendue...";
+                    inp.className = "flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-slate-600 bg-slate-900 text-white text-sm";
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.disabled = ev.answered;
+                    btn.textContent = "Valider";
+                    btn.className = "px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-sm font-bold disabled:opacity-50";
+                    btn.onclick = () => { qcmAnswers[q.id] = inp.value; updateQcmStats(); renderQcmQuestions(); };
+                    body.append(inp, btn);
+                }
+
+                if (q.type === "order") {
+                    if (!qcmOrderDrafts[q.id]) qcmOrderDrafts[q.id] = [...q.shuffledItems];
+                    const cur = ev.answered ? qcmAnswers[q.id] : qcmOrderDrafts[q.id];
+                    body.className = "space-y-2";
+                    cur.forEach((item, pos) => {
+                        const row = document.createElement("div");
+                        row.className = "flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-700 bg-slate-900 text-sm";
+                        const sp = document.createElement("span");
+                        sp.textContent = `${pos + 1}. ${item}`;
+                        const ctrls = document.createElement("div");
+                        ctrls.className = "flex gap-1";
+                        const up = document.createElement("button");
+                        up.type = "button"; up.textContent = "↑"; up.disabled = ev.answered || pos === 0;
+                        up.className = "px-2 py-1 rounded bg-slate-800 border border-slate-600 text-xs font-bold disabled:opacity-40";
+                        up.onclick = () => { const next = [...qcmOrderDrafts[q.id]]; [next[pos-1], next[pos]] = [next[pos], next[pos-1]]; qcmOrderDrafts[q.id] = next; renderQcmQuestions(); };
+                        const dn = document.createElement("button");
+                        dn.type = "button"; dn.textContent = "↓"; dn.disabled = ev.answered || pos === cur.length - 1;
+                        dn.className = "px-2 py-1 rounded bg-slate-800 border border-slate-600 text-xs font-bold disabled:opacity-40";
+                        dn.onclick = () => { const next = [...qcmOrderDrafts[q.id]]; [next[pos+1], next[pos]] = [next[pos], next[pos+1]]; qcmOrderDrafts[q.id] = next; renderQcmQuestions(); };
+                        ctrls.append(up, dn);
+                        row.append(sp, ctrls);
+                        body.appendChild(row);
+                    });
+                    if (!ev.answered) {
+                        const vb = document.createElement("button");
+                        vb.type = "button";
+                        vb.textContent = "Valider l'ordre";
+                        vb.className = "mt-2 px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold";
+                        vb.onclick = () => { qcmAnswers[q.id] = [...qcmOrderDrafts[q.id]]; updateQcmStats(); renderQcmQuestions(); };
+                        body.appendChild(vb);
+                    }
+                }
+
+                card.appendChild(body);
+
+                if (ev.answered) {
+                    const expected = q.type === "text" ? q.accept.join(" / ") : q.type === "order" ? q.items.join(" -> ") : q.type === "qcm" ? q.ans.map(k => q.opts[k]).join(" • ") : q.opts[q.ans];
+                    const fb = document.createElement("div");
+                    fb.className = `mt-4 p-4 rounded-xl border text-sm ${ev.correct ? "bg-emerald-950/60 border-emerald-600/50 text-emerald-200" : "bg-amber-950/60 border-amber-600/50 text-amber-200"}`;
+                    fb.innerHTML = `<div class="font-bold mb-1">${ev.correct ? "✅ Bonne réponse" : "⚠️ À revoir"}</div>
+                        <div class="text-xs opacity-85 mb-1">Attendu : ${escapeHtml(expected)}</div>
+                        <p>${escapeHtml(q.exp)}</p>`;
+                    card.appendChild(fb);
+                }
+                list.appendChild(card);
+            });
+        }
+
+        function toggleQcmSummary() {
+            const panel = document.getElementById("qcm-summary");
+            panel.classList.toggle("hidden");
+            if (panel.classList.contains("hidden")) return;
+            let okTotal = 0;
+            qcmSession.forEach(q => { if (evalQcmQuestion(q, qcmAnswers[q.id]).correct) okTotal++; });
+            const grade = qcmSession.length ? (okTotal / qcmSession.length) * 20 : 0;
+            document.getElementById("qcm-summary-sub").textContent = `Score : ${okTotal} / ${qcmSession.length} — Note : ${grade.toFixed(1)} / 20`;
+            const grid = document.getElementById("qcm-summary-grid");
+            grid.innerHTML = "";
+            ML_CHAPTERS.forEach((name, idx) => {
+                const qs = qcmSession.filter(q => q.c === idx);
+                const ok = qs.filter(q => evalQcmQuestion(q, qcmAnswers[q.id]).correct).length;
+                const box = document.createElement("div");
+                box.className = "p-3 rounded-xl bg-slate-900 border border-slate-700";
+                box.innerHTML = `<div class="text-xs font-semibold text-slate-300">${escapeHtml(name)}</div><div class="text-base font-extrabold text-sky-400 mt-1">${ok} / ${qs.length}</div>`;
+                grid.appendChild(box);
+            });
+        }
+
+        /* ===================== FLASHCARDS & ASSOCIATION ===================== */
+        const flashcardsData = [
+            { category: "Fondements", question: "Quels sont les 4 critères du test de Turing (1950) ?", answer: "NLP, représentation des connaissances, raisonnement automatique et capacité d'apprentissage." },
+            { category: "Préparation", question: "Pourquoi utiliser un Pipeline avec SimpleImputer ?", answer: "Éviter le <strong>data leakage</strong> en calculant les statistiques uniquement sur chaque pli d'entraînement." },
+            { category: "Métriques", question: "Quand privilégier le Rappel (Sensibilité) ?", answer: "Quand le coût d'un Faux Négatif est critique (ex. détection de tumeurs malignes)." },
+            { category: "Modèles", question: "Particularité de la régression LASSO (L1) ?", answer: "Pénalité <code>α Σ|βj|</code> non dérivable en 0 : sélection de variables (coefficients annulés)." },
+            { category: "Deep Learning", question: "Rôle des ponts (bridges) dans U-Net ?", answer: "Conserver la précision spatiale lors de la remontée (déconvolution / unpooling)." }
+        ];
+
+        const matchData = [
+            { id: 1, algo: "Régression Linéaire (MCO)", desc: "Minimise la somme des carrés des résidus pour prédire une cible continue." },
+            { id: 2, algo: "Naïf Bayésien", desc: "Supposé indépendant conditionnellement à la classe ; lissage 1e-9 anti-zéro." },
+            { id: 3, algo: "Arbre de Décision", desc: "Découpe récursive maximisant le gain d'information (réduction d'entropie)." },
+            { id: 4, algo: "K-Means", desc: "Partitionne en k groupes en minimisant la SSE ; converge vers un minimum local." },
+            { id: 5, algo: "U-Net", desc: "Encodeur-décodeur avec connexions résiduelles adapté à la segmentation médicale." }
+        ];
+
+        let currentDeck = [], currentIndex = 0, isFlipped = false, activeCategory = "Toutes";
+        let selectedAlgo = null, selectedDesc = null, matchScore = 0;
 
         function initFlashcards() {
-            const categories = ["Toutes", ...new Set(flashcardsData.map(c => c.category))];
-            
-            elFilters.innerHTML = categories.map(cat => 
-                `<button onclick="filterDeck('${cat}')" class="category-btn px-4 py-2 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold border border-slate-700 transition-colors ${cat === 'Toutes' ? 'active shadow-sm bg-sky-500 text-slate-900 border-sky-400' : 'hover:bg-slate-700'}">
-                    ${cat}
-                </button>`
+            const cats = ["Toutes", ...new Set(flashcardsData.map(c => c.category))];
+            document.getElementById('category-filters').innerHTML = cats.map(cat =>
+                `<button onclick="filterDeck('${cat}')" class="category-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-700 ${cat === 'Toutes' ? 'bg-sky-500 text-slate-900' : 'bg-slate-800 text-slate-300'}">${cat}</button>`
             ).join('');
-
             filterDeck("Toutes");
         }
-
-        function filterDeck(category) {
-            activeCategory = category;
-            
-            // Mise à jour visuelle des boutons
-            document.querySelectorAll('.category-btn').forEach(btn => {
-                if(btn.innerText.trim() === category) {
-                    btn.className = "category-btn px-4 py-2 rounded-full text-xs font-semibold transition-colors active shadow-sm bg-sky-500 text-slate-900 border border-sky-400";
-                } else {
-                    btn.className = "category-btn px-4 py-2 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold border border-slate-700 transition-colors hover:bg-slate-700";
-                }
-            });
-
-            const filtered = category === "Toutes" 
-                ? [...flashcardsData] 
-                : flashcardsData.filter(c => c.category === category);
-            
-            // Mélanger le deck pour ne pas toujours avoir le même ordre
-            currentDeck = shuffle(filtered);
+        function filterDeck(cat) {
+            activeCategory = cat;
+            currentDeck = shuffle(cat === "Toutes" ? flashcardsData : flashcardsData.filter(c => c.category === cat));
             resetDeck();
         }
-
         function resetDeck() {
             currentIndex = 0;
-            elCompletion.classList.add('hidden');
-            elCompletion.classList.remove('flex');
-            elContainer.classList.remove('hidden');
+            document.getElementById('completion-screen').classList.add('hidden');
+            document.getElementById('flashcard-container').classList.remove('hidden');
+            loadCard();
+        }
+        function loadCard() {
+            if (currentIndex >= currentDeck.length) {
+                document.getElementById('flashcard-container').classList.add('hidden');
+                document.getElementById('controls').classList.add('opacity-0', 'pointer-events-none');
+                document.getElementById('completion-screen').classList.remove('hidden');
+                document.getElementById('completion-screen').classList.add('flex');
+                return;
+            }
+            isFlipped = false;
+            document.getElementById('flashcard').classList.remove('flipped');
+            document.getElementById('controls').classList.add('opacity-0', 'pointer-events-none');
+            const card = currentDeck[currentIndex];
+            document.getElementById('card-category').innerText = card.category;
+            document.getElementById('card-question').innerText = card.question;
+            document.getElementById('card-answer').innerHTML = card.answer;
+            document.getElementById('progress-bar').style.width = `${(currentIndex / currentDeck.length) * 100}%`;
+            document.getElementById('progress-text').innerText = `${currentIndex} / ${currentDeck.length}`;
+        }
+        function flipCard() {
+            isFlipped = !isFlipped;
+            document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+            if (isFlipped) setTimeout(() => document.getElementById('controls').classList.remove('opacity-0', 'pointer-events-none'), 200);
+        }
+        function markCard(knewIt, e) {
+            e.stopPropagation();
+            if (!knewIt) currentDeck.push(currentDeck[currentIndex]);
+            currentIndex++;
             loadCard();
         }
 
-        function loadCard() {
-            if (currentIndex >= currentDeck.length) {
-                showCompletion();
-                return;
-            }
-
-            // Réinitialiser l'état visuel de la carte
-            isFlipped = false;
-            elCard.classList.remove('flipped');
-            elControls.classList.add('opacity-0', 'pointer-events-none');
-
-            // Injecter le contenu (Face Avant)
-            const card = currentDeck[currentIndex];
-            elCategory.innerText = card.category;
-            elQuestion.innerText = card.question;
-            
-            // Injecter le contenu (Face Arrière)
-            elAnswer.innerHTML = card.answer;
-            
-            if (card.visual) {
-                elVisual.innerHTML = card.visual;
-                elVisual.classList.remove('hidden');
-            } else {
-                elVisual.innerHTML = '';
-                elVisual.classList.add('hidden');
-            }
-
-            updateProgress();
+        function initMatchingGame() {
+            const colA = document.getElementById('match-col-algos');
+            const colD = document.getElementById('match-col-defs');
+            colA.innerHTML = ''; colD.innerHTML = '';
+            matchScore = 0;
+            selectedAlgo = null; selectedDesc = null;
+            document.getElementById('match-score').innerText = 0;
+            document.getElementById('match-total').innerText = matchData.length;
+            document.getElementById('match-victory').classList.add('hidden');
+            shuffle(matchData).forEach(it => {
+                const d = document.createElement('div');
+                d.className = 'match-item bg-slate-800 text-white font-bold p-4 rounded-xl text-center';
+                d.innerText = it.algo;
+                d.onclick = () => selectMatch(d, it.id, 'algo');
+                colA.appendChild(d);
+            });
+            shuffle(matchData).forEach(it => {
+                const d = document.createElement('div');
+                d.className = 'match-item bg-slate-800 text-slate-300 text-sm p-4 rounded-xl text-center';
+                d.innerText = it.desc;
+                d.onclick = () => selectMatch(d, it.id, 'desc');
+                colD.appendChild(d);
+            });
         }
-
-        function flipCard() {
-            // Permet de retourner la carte si elle n'est pas retournée
-            // ou si l'utilisateur veut revoir la question
-            if (currentIndex < currentDeck.length) {
-                isFlipped = !isFlipped;
-                if (isFlipped) {
-                    elCard.classList.add('flipped'); 
-                    setTimeout(() => {
-                        elControls.classList.remove('opacity-0', 'pointer-events-none');
-                    }, 200);
+        function selectMatch(el, id, type) {
+            if (el.classList.contains('paired')) return;
+            [...el.parentElement.children].forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            if (type === 'algo') selectedAlgo = { el, id }; else selectedDesc = { el, id };
+            if (selectedAlgo && selectedDesc) {
+                if (selectedAlgo.id === selectedDesc.id) {
+                    selectedAlgo.el.classList.replace('selected', 'paired');
+                    selectedDesc.el.classList.replace('selected', 'paired');
+                    matchScore++;
+                    document.getElementById('match-score').innerText = matchScore;
+                    if (matchScore === matchData.length) {
+                        document.getElementById('match-victory').classList.remove('hidden');
+                        document.getElementById('match-victory').classList.add('flex');
+                    }
                 } else {
-                    elCard.classList.remove('flipped'); 
+                    const a = selectedAlgo.el, d = selectedDesc.el;
+                    a.classList.remove('selected'); d.classList.remove('selected');
+                    a.classList.add('error'); d.classList.add('error');
+                    setTimeout(() => { a.classList.remove('error'); d.classList.remove('error'); }, 400);
                 }
+                selectedAlgo = null; selectedDesc = null;
             }
         }
+        function resetMatchingGame() { initMatchingGame(); }
 
-        function markCard(knewIt, event) {
-            event.stopPropagation(); // Empêche de déclencher le flip de la carte
-            
-            if (!knewIt) {
-                // Remet la carte à la fin du deck si on ne la savait pas
-                currentDeck.push(currentDeck[currentIndex]);
-            }
-            
-            currentIndex++;
-            
-            // Animation de passage à la carte suivante
-            elContainer.style.transform = 'scale(0.9)';
-            elContainer.style.opacity = '0';
-            
-            setTimeout(() => {
-                loadCard();
-                elContainer.style.transform = 'scale(1.05)';
-                
-                setTimeout(() => {
-                    elContainer.style.transform = 'scale(1)';
-                    elContainer.style.opacity = '1';
-                }, 100);
-            }, 300);
-        }
-
-        function updateProgress() {
-            const total = currentDeck.length;
-            const progress = (currentIndex / total) * 100;
-            elProgressBar.style.width = `${progress}%`;
-            elProgressText.innerText = `${currentIndex} / ${total}`;
-        }
-
-        function showCompletion() {
-            elContainer.classList.add('hidden');
-            elControls.classList.add('opacity-0', 'pointer-events-none');
-            
-            elCompletion.classList.remove('hidden');
-            elCompletion.classList.add('flex');
-            
-            elProgressBar.style.width = '100%';
-            elProgressText.innerText = `${currentDeck.length} / ${currentDeck.length}`;
-        }
-
-        // Lancement global
-        window.onload = function() {
+        window.onload = function () {
+            document.querySelectorAll('.qdraw-btn').forEach(btn => {
+                btn.onclick = () => {
+                    qcmDrawSize = Number(btn.dataset.qdraw);
+                    document.querySelectorAll('.qdraw-btn').forEach(b => {
+                        b.className = Number(b.dataset.qdraw) === qcmDrawSize
+                            ? 'qdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950'
+                            : 'qdraw-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700';
+                    });
+                    prepareQcmSession(false);
+                };
+            });
+            prepareQcmSession(true);
             initFlashcards();
             initMatchingGame();
-            
-            // Par défaut, afficher les flashcards
-            switchTab('flashcards');
+            switchTab('qcm');
         };
     </script>
 </body>

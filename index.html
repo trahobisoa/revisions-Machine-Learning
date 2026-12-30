@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Master 2 ML — Plateforme Interactive & QCM (200+ questions)</title>
+    <title>Master 2 ML — Plateforme Interactive & QCM (300+ questions)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
@@ -259,33 +259,7 @@
                 <h2 class="text-2xl font-bold text-white mb-1">Annales 2024-2025 & 2025-2026</h2>
                 <p class="text-slate-400 text-sm">Rappels de correction des sujets Sessions 1 & 2 (réponses justifiées attendues).</p>
             </div>
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Session 1 (24-25) • Arbre de décision & encodage</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    <code>LabelEncoder</code> convertit les modalités catégorielles en entiers ; l'entropie vaut <code>0</code> sur un nœud pur et <code>1</code> sur un partage 50/50 binaire.
-                </div>
-            </div>
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Session 2 (24-25) • myPredictor & lissage 1e-9</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    Équivalent à <code>CategoricalNB</code> ; <code>1e-9</code> évite la division par zéro au dénominateur et l'annulation totale du produit de vraisemblance.
-                </div>
-            </div>
-            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
-                <button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)">
-                    <span class="font-bold text-sky-400">Session 1 (25-26) • LASSO & seuillage doux</span>
-                    <span class="text-slate-400 transition-transform accordion-icon">▼</span>
-                </button>
-                <div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">
-                    La norme L1 n'est pas dérivable en 0 ; l'opérateur de seuillage doux met à jour chaque coordonnée à partir du résidu partiel <code>r^(-j)</code>.
-                </div>
-            </div>
+            <div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Étapes de l’histoire de l’IA : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">1943 neurone ; 1950 Turing ; 1956 Dartmouth ; 50-60 exploration ; 60-70 effervescence ; 70-90 limites de calcul ; 2000 GPU ; 2012 ImageNet ; 2015 diffusion.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Types de raisonnement : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Induction, déduction, abduction, analogie : une phrase et un exemple chacun.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">RàPC : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Base de cas sources ; problème cible ; remémorer, réutiliser/adapter, réviser, capitaliser.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Neurone artificiel : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Entrées X, poids W, biais b, fonction d’activation f : y = f(W·X + b).</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Rétropropagation : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Poids initiaux aléatoires ; passe avant ; erreur ; gradient propagé de la sortie vers l’entrée ; mise à jour ; minimum local. Variantes batch, SGD, mini-batch.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Convolution, pooling, dropout : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Somme pondérée par un noyau appris ; pooling réduit ; dropout désactive des neurones à l’entraînement, après les couches denses.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Courbes de perte : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Décrire train et validation ; nommer (sur/sous-apprentissage) ; proposer early stopping, dropout, taux décroissant, analyse des données. Une validation en palier : plus de généralisation.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">FCN-8 / 16 / 32 : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Réponse du cours : taille du noyau, FCN-8 plus précis, FCN-32 plus rapide. Précision : dans l’article d’origine, 8/16/32 est le facteur de sur-échantillonnage.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Naïf bayésien : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Bayes ; dénominateur ignoré ; indépendance conditionnelle ; effectifs relatifs ; argmax. Forces : simple, rapide, probabilités. Faiblesses : corrélations, loi supposée en continu.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Arbre de décision : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Choisir (attribut, seuil) maximisant le gain d’information ; récursion ; critères d’arrêt. Lire l’arbre : True à gauche.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">k-means : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Initialiser, assigner, recalculer, répéter. Limites : k, initialisation, optimum local. Preuve : SSE décroissante et partitions finies.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Métriques en médecine : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Calculer R, P, A, F1 ; interpréter chacune en contexte ; FN plus grave que FP ; compromis précision/rappel. Vérifier le sens de la matrice.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Pipeline et fuite : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Imputer et standardiser à l’intérieur de chaque pli pour que le test n’influence pas les statistiques.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">LASSO : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">MCO + α Σ|β| ; non dérivable en 0 ; résidu partiel, projection, seuillage doux ; itérer jusqu’à stabilité.</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Correction des poids (annale S2) : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">e = ½(a−1)² ; σ’ = σ(1−σ) ; δ = (a−1)·a(1−a) ; wi ← wi − γ·δ·Ai ; b ← b − γ·δ ; puis propager vers la couche cachée (ReLU : dérivée 1 si z>0).</div></div><div class="accordion-item bg-slate-800 border border-slate-700 rounded-xl overflow-hidden"><button class="w-full text-left p-5 flex justify-between items-center" onclick="toggleAccordion(this)"><span class="font-bold text-sky-400">Gradient boosting : rédigez d’abord sur feuille</span><span class="text-slate-400 accordion-icon">▼</span></button><div class="accordion-content bg-slate-900/50 px-5 text-slate-300 text-sm">Arbres faibles successifs, chacun corrigeant les erreurs (pseudo-résidus) des précédents.</div></div>
         </div>
 
         <!-- ================= ASSOCIATION ================= -->
@@ -369,108 +343,202 @@
         function toggleAccordion(el) { el.parentElement.classList.toggle('active'); }
 
         /* ===================== BANQUE QCM ML (200+ QUESTIONS) ===================== */
-        const ML_CHAPTERS = [
-            "Chap. 1 : Fondements & IA",
-            "Chap. 2 : Préparation & Pandas",
-            "Chap. 3 : Évaluation & Métriques",
-            "Chap. 4 : Modèles & Optimisation",
-            "Chap. 5 : Deep Learning & Séries",
-            "Annales 24-26 & Pièges"
-        ];
-
-        const ML_CORE_QUESTIONS = [
-            { c: 0, type: "qcm", tag: "Annale • Turing", q: "Quels critères définissent une IA selon le test de Turing (1950) ?", opts: ["Traitement du langage naturel", "Représentation des connaissances", "Raisonnement automatique", "Capacité d'apprentissage"], ans: [0,1,2,3], exp: "Les 4 critères du cours : NLP, représentation des connaissances, raisonnement automatique et apprentissage." },
-            { c: 0, type: "text", tag: "Saisie courte", q: "Quel type de raisonnement déduit des règles à partir d'observations (ex. ML) ?", accept: ["induction"], exp: "L'induction généralise à partir d'exemples observés." },
-            { c: 0, type: "order", tag: "Réorganisation • RàPC", q: "Ordonnez les 4 étapes du cycle du Raisonnement à Partir de Cas (RàPC) :", items: ["Remémoration", "Réutilisation", "Révision", "Rétention"], exp: "Cycle CBR : remémoration du cas source, réutilisation/adaptation, révision, rétention." },
-            { c: 1, type: "qcu", tag: "Piège • Data Leakage", q: "Pourquoi placer SimpleImputer(strategy='median') dans un Pipeline avant cross_validate ?", opts: ["Éviter que les statistiques du jeu de validation/test fuient dans l'entraînement", "Accélérer la conversion en CSV", "Remplacer random_state", "Transformer y en variable continue"], ans: 0, exp: "Calculer la médiane globalement avant le split crée une fuite de données (data leakage)." },
-            { c: 1, type: "qcu", tag: "Pima • Prétraitement", q: "Dans le dataset Pima, pourquoi remplacer 0 par np.nan sur Insulin ou BMI ?", opts: ["0 est biologiquement impossible et code une valeur manquante", "0 provoque une erreur syntaxique Pandas", "Pour activer le One-Hot Encoding", "Pour réduire le nombre de classes"], ans: 0, exp: "Certaines mesures physiologiques nulles représentent des données manquantes." },
-            { c: 2, type: "qcu", tag: "Annale • Santé", q: "En diagnostic de tumeurs malignes, quelle erreur est la plus critique à minimiser ?", opts: ["Faux négatif (FN)", "Faux positif (FP)", "Vrai négatif (TN)", "Écart-type du temps de calcul"], ans: 0, exp: "Un FN laisse un patient malade sans prise en charge ; on privilégie donc le Rappel (Sensibilité)." },
-            { c: 2, type: "qcu", tag: "Métriques • R²", q: "Que signifie un coefficient de détermination R² < 0 ?", opts: ["Le modèle fait pire que prédire systématiquement la moyenne", "Le modèle explique 100 % de la variance", "Le jeu de test est vide", "Le seuil ROC vaut 0.5"], ans: 0, exp: "Si SS_res > SS_tot, R² devient négatif." },
-            { c: 2, type: "qcm", tag: "Multiclasse déséquilibré", q: "Sur un jeu multiclasse très déséquilibré (ex. page-blocks), quelles affirmations sont vraies ?", opts: ["F1_micro et F1_weighted peuvent rester élevés malgré l'échec sur les classes rares", "F1_macro accorde le même poids à chaque classe", "Accuracy seule suffit à valider la fiabilité clinique", "F1_macro agit comme signal d'alarme"], ans: [0,1,3], exp: "F1_macro met en évidence les mauvaises performances sur les classes minoritaires." },
-            { c: 3, type: "qcu", tag: "Annale • LASSO", q: "Pourquoi la norme L1 (α Σ|βj|) favorise-t-elle la sélection de variables (parcimonie) ?", opts: ["Elle n'est pas dérivable en 0 et peut annuler exactement certains coefficients", "Elle remplace la matrice X par son inverse", "Elle supprime le besoin de centrer les données", "Elle transforme la régression en clustering"], ans: 0, exp: "Le seuillage doux peut ramener des poids faibles exactement à 0." },
-            { c: 3, type: "text", tag: "Saisie courte", q: "Quel optimiseur combine moment adaptatif et inertie (mentionné dans les annales) ?", accept: ["adam", "nadam"], exp: "Adam (Adaptive Moment Estimation) et Nadam adaptent le taux d'apprentissage." },
-            { c: 4, type: "qcu", tag: "CNN • Segmentation", q: "Quelle différence principale oppose FCN-8 à FCN-32 ?", opts: ["FCN-8 est plus précis spatialement mais plus lent à entraîner que FCN-32", "FCN-32 utilise uniquement des arbres de décision", "FCN-8 n'a pas de couche de convolution", "Aucune différence de temps ni de précision"], ans: 0, exp: "Plus le pas/noyau de remontée est fin, plus la précision spatiale augmente au coût du temps." },
-            { c: 4, type: "qcm", tag: "Overfitting", q: "La loss Train baisse mais la loss Validation remonte. Quelles actions sont pertinentes ?", opts: ["Early Stopping", "Dropout sur les couches denses", "Data Augmentation (sur Train uniquement)", "Appliquer la Data Augmentation sur le jeu de Test"], ans: [0,1,2], exp: "On n'augmente jamais artificiellement le jeu de test utilisé pour l'évaluation finale." },
-            { c: 5, type: "qcu", tag: "Annale 24-25 • myPredictor", q: "À quoi sert le terme 1e-9 dans myPredictor (Session 2) ?", opts: ["Éviter la division par zéro et l'annulation totale du produit de vraisemblance", "Accélérer le tri du DataFrame", "Remplacer OrdinalEncoder", "Calculer le R²"], ans: 0, exp: "Lissage minimal pour éviter 0 au dénominateur ou un produit nul sur modalité absente." },
-            { c: 5, type: "text", tag: "Annale • sklearn", q: "Quelle classe de scikit-learn correspond à myPredictor sur données catégorielles ?", accept: ["categoricalnb"], exp: "CategoricalNB modélise les vraisemblances de variables catégorielles discrètes." },
-            { c: 5, type: "order", tag: "Annale • LASSO", q: "Ordonnez les 3 étapes de mise à jour d'une coordonnée βj en descente de coordonnées :", items: ["Calcul du résidu partiel r^(-j)", "Projection ρj sur la colonne Xj", "Mise à jour par seuillage doux"], exp: "Algorithme LASSO : résidu partiel -> corrélation ρj -> seuillage doux." }
-        ];
-
-        const ML_TOPICS = [
-            ["Test de Turing", "Ontologie", "Système expert", "Induction", "RàPC", "GPU & ImageNet"],
-            ["Pipeline sklearn", "SimpleImputer", "StandardScaler", "get_dummies", "Data leakage", "Domaine de définition"],
-            ["Matrice de confusion", "Rappel (Sensibilité)", "Précision", "F1-score", "Courbe ROC / AUC", "RMSE / R²"],
-            ["GaussianNB", "Entropie & Gain", "DecisionTree", "Régression MCO", "LASSO (L1)", "K-Means & SSE"],
-            ["MLP", "ReLU / Dying ReLU", "Dropout", "Max Pooling", "U-Net & bridges", "EarlyStopping"],
-            ["Encodage cible", "StratifiedKFold", "GridSearchCV", "ResNet50", "Elbow method", "Seuillage doux"]
-        ];
-
-        const ML_BANK = [...ML_CORE_QUESTIONS];
-        const seenQ = new Set(ML_BANK.map(q => `${q.type}::${normalizeStr(q.q)}`));
-        let qId = 1;
-        ML_BANK.forEach(q => q.id = qId++);
-
-        for (let c = 0; c < ML_TOPICS.length; c++) {
-            for (const topic of ML_TOPICS[c]) {
-                const variants = [
-                    {
-                        c, type: "qcu", tag: "Concept clé",
-                        q: `Quel rôle joue « ${topic} » dans le cadre du cours de Machine Learning ?`,
-                        opts: [
-                            `Structurer ou évaluer l'étape associée à ${topic} en respectant les hypothèses du cours`,
-                            `Remplacer systématiquement la validation croisée par un tri alphabétique`,
-                            `Supprimer la distinction entre variables d'entrée X et cible Y`,
-                            `Garantir un R² positif quel que soit le jeu de données`
-                        ],
-                        ans: 0, exp: `En examen, justifie toujours l'usage de ${topic} par son objectif et ses limites.`
-                    },
-                    {
-                        c, type: "qcm", tag: "Multi-réponses • Vigilance",
-                        q: `Quelles affirmations sont exactes concernant « ${topic} » ?`,
-                        opts: [
-                            `Doit être vérifié sur les données d'entraînement sans fuite vers le test`,
-                            `S'interprète avec le contexte métier et la distribution des données`,
-                            `Peut nécessiter un réglage ou une vérification des hypothèses`,
-                            `Dispense de vérifier la présence de valeurs aberrantes ou manquantes`
-                        ],
-                        ans: [0,1,2], exp: `Les 3 premiers points sont indispensables ; le 4e est un piège classique.`
-                    },
-                    {
-                        c, type: "qcu", tag: "Piège d'examen",
-                        q: `Quel est le piège le plus fréquent associé à « ${topic} » lors d'un contrôle ?`,
-                        opts: [
-                            `L'appliquer hors de son domaine ou sans vérifier le biais d'évaluation`,
-                            `Documenter les hyperparamètres et la reproductibilité`,
-                            `Comparer plusieurs modèles sur la même métrique`,
-                            `Vérifier l'alignement des indices après encodage`
-                        ],
-                        ans: 0, exp: `Toujours vérifier les hypothèses, le découpage et la métrique cible.`
-                    },
-                    {
-                        c, type: "qcu", tag: "Cas pratique",
-                        q: `Un jury te demande de justifier l'emploi de « ${topic} » dans un rapport. Quel argument est attendu ?`,
-                        opts: [
-                            `Son adéquation au type de problème (classification, régression, clustering, vision)`,
-                            `Le fait qu'il s'agisse du dernier paramètre affiché par défaut`,
-                            `L'absence totale de calcul de dispersion ou d'écart-type`,
-                            `La fusion préalable de X_train et X_test`
-                        ],
-                        ans: 0, exp: `La justification repose sur la nature des données et la métrique pertinente.`
-                    }
-                ];
-                for (const v of variants) {
-                    if (ML_BANK.length >= 220) break;
-                    const key = `${v.type}::${normalizeStr(v.q)}`;
-                    if (!seenQ.has(key)) {
-                        seenQ.add(key);
-                        ML_BANK.push({ id: qId++, ...v });
-                    }
-                }
-            }
-        }
+        const ML_CHAPTERS=["Fondements de l’IA","Préparation des données","Évaluation & métriques","Modèles classiques","Réseaux & CNN","Applications & annales"];
+const L=t=>t.trim().split("\n").map(x=>x.trim().split("~"));
+const ML_BANK=[];let qId=1;
+const add=o=>ML_BANK.push({id:qId++,...o});
+const qcu=(c,tag,key,q,good,bad,exp)=>add({c,type:"qcu",tag,key,q,opts:[good,...bad],ans:0,exp});
+// [chapitre, thème, saisie possible, "terme~définition"] : distracteurs pris dans le même groupe
+const G=[
+[0,"Histoire de l’IA",0,`1943~McCulloch et Pitts : concept de réseau de neurones artificiels
+1950~Machine et test de Turing
+1956~Conférence de Dartmouth, naissance du terme « Intelligence Artificielle »
+1966~Création du SIGART de l’ACM
+1969~Première conférence IJCAI à Washington
+2012~Un réseau profond gagne le concours ImageNet
+2015~Début du transfert technologique à tous les domaines`],
+[0,"Raisonnements",1,`Induction~Déduit des règles de ses propres observations
+Déduction~Crée de nouvelles connaissances à partir de la théorie déjà acquise
+Abduction~Recherche des causes à partir des effets
+Analogie~Résout un problème à partir d’une situation similaire déjà résolue`],
+[0,"Outils d’IA",1,`Système expert~Reproduit les mécanismes cognitifs d’un domaine spécifique
+Ontologie~Organise des connaissances avec concepts, instances et terminologie
+Raisonnement à partir de cas~S’appuie sur une base de cas sources déjà résolus
+Algorithme génétique~Sélectionne à chaque génération les individus les plus adaptés
+Réseau bayésien~Graphe orienté probabiliste de relations de cause à effet
+Système multi-agents~Entités autonomes qui raisonnent et interagissent
+Informatique bio-inspirée~Résout un problème en reproduisant un modèle biologique`],
+[0,"Ontologies",0,`Méta-ontologie~Ontologie de très haut niveau d’abstraction
+Ontologie de domaine de haut niveau~Méta-ontologie spécifique à un domaine
+Ontologie de domaine~Spécifique à un domaine, indépendante de toute application
+Ontologie d’application~Dédiée à une application informatique`],
+[1,"Pandas & sklearn",0,`.info()~Donne les caractéristiques principales du DataFrame
+.head()~Affiche les 5 premières lignes
+.tail()~Affiche les 5 dernières lignes
+.shape~Retourne le nombre de lignes et de colonnes
+.dropna()~Supprime les lignes contenant une donnée manquante
+.drop(columns=[...])~Supprime les colonnes indiquées
+get_dummies~Transforme des variables qualitatives en colonnes binaires
+.sample(frac=0.1)~Tire au hasard 10 % des lignes
+SimpleImputer~Remplace les valeurs manquantes par une statistique
+StandardScaler~Centre et réduit les variables
+OrdinalEncoder~Code les modalités de plusieurs caractéristiques en entiers
+Pipeline~Enchaîne transformateurs et estimateur sans fuite de données`],
+[1,"Prétraitements",1,`Centrer~Soustraire la moyenne pour obtenir une moyenne nulle
+Réduire~Diviser par l’écart-type pour obtenir un écart-type de 1
+Normaliser~Ramener les valeurs sur une même échelle, par exemple [0, 1]
+Imputation~Affecter une valeur médiane ou moyenne aux données manquantes
+Augmentation des données~Créer des données réalistes à partir des données existantes
+Domaine de définition~Intervalle min–max couvert par les données d’apprentissage
+Data leakage~De l’information du test ou de l’entraînement passe d’un jeu à l’autre
+Échantillonnage~Réduire le temps d’apprentissage en prenant une fraction représentative`],
+[2,"Jeux de données",1,`Jeu d’entraînement~Ajuste les paramètres internes du modèle
+Jeu de validation~Compare les modèles et règle les hyperparamètres
+Jeu de test~Mis de côté dès le début pour l’évaluation finale non biaisée
+Validation croisée~Répète l’évaluation sur k partitions puis agrège les résultats
+Validation croisée stratifiée~Conserve la proportion de chaque classe dans chaque pli`],
+[2,"Métriques de classification",1,`Exactitude~(TP+TN) / total
+Rappel~TP / (TP+FN)
+Précision~TP / (TP+FP)
+F1-score~2TP / (2TP+FP+FN)
+Taux de faux positifs~FP / (TN+FP)
+AUC~Aire sous la courbe ROC
+Faux positif~Négatif réel prédit positif, fausse alerte
+Faux négatif~Positif réel prédit négatif, oubli`],
+[2,"Régression & moyennes",1,`MSE~Moyenne des carrés des résidus
+RMSE~Racine de la MSE, dans l’unité de la cible
+MAPE~Moyenne des erreurs absolues relatives
+R²~1 − SSres / SStot
+Moyenne macro~Moyenne non pondérée des métriques de chaque classe
+Moyenne micro~Cumul global des TP, FP, FN avant calcul
+Moyenne pondérée~Moyenne des métriques selon l’effectif de chaque classe`],
+[3,"Familles d’apprentissage",1,`Classification~Supervisé avec cible discrète
+Régression~Supervisé avec cible numérique continue
+Clustering~Non supervisé formant des groupes homogènes
+Réduction de dimension~Non supervisé projetant dans un espace plus petit`],
+[3,"Naïf bayésien",1,`Probabilité a priori~Fréquence d’apparition de la classe, Pr[y]
+Vraisemblance~Probabilité des attributs sachant la classe
+Probabilité a posteriori~Probabilité de la classe sachant les observations
+GaussianNB~Naïf bayésien pour attributs continus suivant une loi normale
+CategoricalNB~Naïf bayésien pour attributs catégoriels
+MultinomialNB~Naïf bayésien pour des comptages de mots`],
+[3,"Arbres & ensembles",0,`Entropie~− Σ p(y) log2 p(y)
+Gain d’information~Entropie initiale moins entropie conditionnelle
+Gini~Autre mesure d’impureté utilisable à la place de l’entropie
+max_depth~Profondeur maximale d’un arbre
+Arbre de régression~Prédit la moyenne des valeurs cibles d’une feuille
+Gradient boosting~Arbres successifs ajustés sur les pseudo-résidus précédents
+learning_rate (XGBoost)~Atténue la contribution de chaque nouvel arbre
+n_estimators~Nombre total d’arbres construits`],
+[3,"Régression & clustering",0,`Moindres carrés (MCO)~Minimise la somme des carrés des résidus
+Équations normales~XᵀXω = Xᵀy
+LASSO~Régression avec pénalité α Σ|βj|
+Seuillage doux~Mise à jour d’un coefficient qui peut l’annuler exactement
+SSE~Somme des carrés des distances aux centroïdes
+Algorithme de Lloyd~Alterne assignation et mise à jour des centroïdes
+Méthode du coude~Choix de k selon la décroissance de l’inertie
+k-means++~Méthode dédiée d’initialisation des centroïdes`],
+[4,"Activations",1,`Linéaire~Conseillée en sortie d’une régression
+Sigmoïde~1/(1+e^-x), sortie d’une classification binaire
+Softmax~Sortie d’une classification à plus de 2 classes
+TanH~Utilisée dans les LSTM et l’analyse de textes
+ReLU~max(0, x), à essayer en premier
+Leaky ReLU~αx si x<0 avec α fixé
+PReLU~αx si x<0 avec α paramétrable
+RReLU~α tiré au hasard à l’entraînement, moyenné au test
+ELU~α(e^x − 1) si x<0, souvent la meilleure en imagerie
+TReLU~0 sous un seuil δ, x au-dessus
+Step~Ne transmet que 0 ou 1`],
+[4,"Optimisation",1,`Descente batch~Gradient calculé sur tout le jeu avant mise à jour
+SGD~Descente de gradient stochastique
+AdaGrad~Adapte le taux mais peut s’arrêter trop tôt en réseau profond
+RMSProp~Ne prend en compte que les gradients récents
+Adam~Adaptive moment estimation
+Nadam~Adam combiné à l’accélération de Nesterov
+Époque~Passage complet sur le jeu d’entraînement
+Batch~Lot d’exemples avant une rétropropagation`],
+[4,"Taux d’apprentissage",0,`Planification par puissance~Taux divisé selon le nombre d’itérations
+Planification exponentielle~Taux divisé par 10 à chaque étape
+Constante par morceaux~Une valeur fixée pour chaque plage d’époques
+Planification par performance~Taux réduit quand l’erreur ne diminue plus
+Planification 1-cycle~Taux croissant puis revenant linéairement à sa valeur initiale`],
+[4,"Couches & architectures",1,`Convolution~Somme pondérée des pixels voisins par un noyau
+Déconvolution~Transformation inverse de la convolution, au décodage
+Max pooling~Garde la valeur la plus forte d’un groupe de pixels
+Unpooling~Transformation inverse du pooling
+Dropout~Désactive des neurones pendant l’entraînement seulement
+Noyau atrous~Noyau de convolution « à trous »
+FCN~Convolutions suivies d’une déconvolution pour segmenter
+DeconvNet~Développe toute la seconde partie décodeuse
+DeepMedic~Deux branches, haute et basse résolution
+U-Net~DeconvNet avec des ponts depuis les couches d’encodage`],
+[5,"Applications du cours",0,`Spam SMS (UCI)~Naïf bayésien multinomial, exactitude 98,6 %
+Cancer du sein (XGBoost)~F-mesure d’environ 97 % après recherche sur grille
+MLP sur CIFAR-10~Exactitude de test autour de 45 à 50 %
+CNN sur CIFAR-10~Exactitude de test de 66,16 %
+ResNet50 par transfert~Exactitude de test de 91,6 %
+Séries de ventes~k-means sur 23 séries normalisées min-max
+Pima, naïf gaussien~Rappel moyen de 59,3 %
+Pima, arbre~Rappel moyen de 55,9 %
+Pima, MLP (12, 8)~Rappel moyen de 64,6 %
+Pima, k-means~Rappel moyen de 73,5 % mais précision de 55,6 %`]];
+G.forEach(([c,tag,saisie,t])=>{const r=L(t);r.forEach(([a,d])=>{const o=shuffle(r.filter(x=>x[0]!==a)).slice(0,3);
+ qcu(c,tag,a,`À quoi correspond « ${a} » ?`,d,o.map(x=>x[1]),`${a} : ${d}.`);
+ if(saisie)add({c,type:"text",tag:tag+" • saisie",key:a,q:`Nommez : « ${d} »`,accept:[a],exp:`${a} : ${d}.`});
+ else qcu(c,tag,a,`Qu’est-ce qui correspond à : « ${d} » ?`,a,o.map(x=>x[0]),`${a} : ${d}.`);});});
+// [chapitre, sujet, vraies, fausses]
+const M=[
+[0,"le test de Turing","Traitement de la langue naturelle;Représentation des connaissances;Raisonnement automatique;Capacité d’apprentissage","Conscience de soi;Perception des émotions;Puissance de calcul minimale;Présence d’un corps robotique"],
+[0,"les outils connexionnistes ou bio-inspirés","Perceptron multicouche;Réseau de convolution;Réseau LSTM;Algorithme génétique (bio-inspiré)","Ontologie;Système à base de règles;Logique de prédicats;Base de cas"],
+[1,"le prétraitement","La médiane résiste mieux aux valeurs aberrantes;L’imputation se place dans le pipeline;Sur Pima, un BMI de 0 code un manque;Hors du domaine de définition l’interpolation est risquée","Imputer avant de découper évite toute fuite;Le scaler s’ajuste sur le jeu de test;Il faut conserver toutes les variables corrélées;L’augmentation s’applique au jeu de test"],
+[2,"la validation croisée","Chaque pli sert une fois de validation;Elle donne une moyenne et un écart-type;shuffle=True évite le biais d’un jeu trié;StratifiedKFold sert en classification","On entraîne sur un seul pli;Le jeu de test final participe aux plis;La stratification s’applique à une cible continue;Un grand écart-type prouve la stabilité"],
+[2,"ROC, AUC et déséquilibre","AUC 0,5 équivaut au hasard;Le seuil par défaut est 0,5;F1 macro signale une classe rare mal prédite;L’exactitude trompe si 99 % sont sains","AUC dépend du seuil choisi;La ROC trace précision contre rappel;La moyenne micro protège les classes rares;F1 vaut la moyenne arithmétique de P et R"],
+[2,"les métriques de régression","R² négatif : pire que la moyenne;La MSE est sensible aux valeurs aberrantes;neg_mean_squared_error se maximise;La MAPE de sklearn est un ratio","R² est toujours entre 0 et 1;La RMSE est sans unité;Le R² d’un prédicteur parfait vaut 0;MAPE et MSE sont identiques"],
+[3,"le classifieur naïf bayésien","Il suppose l’indépendance conditionnelle;Le dénominateur commun est inutile;Il est rapide et donne des probabilités;La version gaussienne estime moyenne et variance","Il suppose les classes équiprobables;Il est idéal pour des attributs très corrélés;Il exige une descente de gradient;La loi normale est toujours vérifiée"],
+[3,"les arbres de décision","L’algorithme est glouton et récursif;Un nœud pur a une entropie nulle;Publier l’arbre peut fuiter des données;Un arbre seul est sensible à l’échantillon","L’entropie maximale binaire vaut 0,5;Chaque feuille contient un prédicat;On revient en arrière pour optimiser;Ils exigent des données standardisées"],
+[3,"les k-moyennes","La SSE décroît à chaque changement;La convergence a lieu en un nombre fini d’itérations;L’initialisation influe sur le résultat;k est choisi à l’avance","Le minimum global est garanti;Les étiquettes sont nécessaires;Le coude donne toujours le bon k;Le centroïde est la médiane"],
+[3,"LASSO","|β| n’est pas dérivable en 0;Il peut annuler des coefficients;Les données doivent être centrées;La descente de coordonnées met à jour un βj à la fois","La pénalité est la somme des carrés;α peut être négatif;Il se résout en annulant le gradient;α = 0 annule tous les coefficients"],
+[4,"l’apprentissage d’un réseau","Les poids et les biais sont appris;Un taux trop élevé peut diverger;La rétropropagation part de la sortie;La descente trouve un minimum local","Le nombre de couches est appris;Un taux faible accélère la convergence;Les poids doivent démarrer à zéro;Le dropout agit au test"],
+[4,"le sur-apprentissage","La perte de validation stagne ou remonte;L’arrêt prématuré est pertinent;Le dropout peut aider;Il faut analyser la couverture des données","La perte d’entraînement remonte forcément;Augmenter les époques le corrige;Supprimer la validation aide;Il se voit sur la seule courbe d’entraînement à coup sûr"],
+[4,"les fonctions de perte","MSE pour la régression;Entropie croisée pour le multi-classes;Entropie croisée binaire pour deux classes;L’objectif est de la minimiser","MSE de préférence en segmentation multi-classes;L’exactitude est la perte optimisée;La perte doit augmenter avec les époques;Softmax est une fonction de perte"]];
+M.forEach(([c,sujet,v,f])=>{const V=v.split(";"),F=f.split(";");[2,3,1,2].forEach((n,k)=>{const rot=(a,m)=>Array.from({length:m},(_,i)=>a[(k+i)%4]);
+ add({c,type:"qcm",tag:"Multi-réponses",key:sujet+k,q:`Concernant ${sujet}, cochez ce qui est exact :`,opts:[...rot(V,n),...rot(F,4-n)],ans:[...Array(n).keys()],exp:"Exact : "+rot(V,n).join(" • ")});});});
+// Exercices de calcul : matrices de confusion [TP, FN, FP, TN]
+[[95,5,40,360],[90,10,40,860],[80,20,10,90],[45,15,5,135],[30,20,10,140],[70,30,30,370],[18,2,12,68],[60,40,15,85]].forEach(([tp,fn,fp,tn])=>{
+ const m={"le rappel":tp/(tp+fn),"la précision":tp/(tp+fp),"l’exactitude":(tp+tn)/(tp+tn+fp+fn),"le F1-score":2*tp/(2*tp+fp+fn)};
+ Object.entries(m).forEach(([n,v])=>add({c:2,type:"text",tag:"Calcul",key:"cm"+tp+fn+n,num:v,q:`TP=${tp}, FN=${fn}, FP=${fp}, TN=${tn}. Calculez ${n} (3 décimales).`,accept:[v.toFixed(3)],exp:`${n} = ${v.toFixed(3)}`}));});
+// Exercices du cours et des annales : chapitre~question~valeur~justification
+L(`
+3~Entropie d’un nœud 6/6~1~Équiréparti : impureté maximale.
+3~Entropie d’un ensemble 4/10 (2 décimales)~0.86~−(4/14 log2 4/14 + 10/14 log2 10/14).
+3~Mutations : H(T) avec 4 C et 3 NC (3 décimales)~0.985~−(4/7 log2 4/7 + 3/7 log2 3/7).
+3~Mutations : gain d’information sur X0 (3 décimales)~0.128~0,985 − 0,857.
+3~Mutations : gain d’information sur X2 (3 décimales)~0.522~0,985 − 0,463.
+3~Défaut de paiement : score de « Yes » pour Young, Medium, Female (3 décimales)~0.025~4/10 × 2/4 × 1/4 × 2/4.
+3~Défaut de paiement : score de « No » (4 décimales)~0.0056~6/10 × 1/6 × 1/6 × 2/6.
+3~LASSO annale, n=4 et α=0,25 : seuil nα~1~4 × 0,25.
+3~LASSO annale, X=[[1,0],[-1,0],[0,1],[0,-1]], y=(2,-2,3,-3) : β1 après la 1re itération~1.5~ρ1 = 4, (4 − 1)/2 = 1,5.
+3~Même exercice LASSO : β2~2.5~ρ2 = 6, (6 − 1)/2 = 2,5.
+4~Annale S2 : sortie du neurone caché 1, poids (0.3,0.2), biais 0.1, x=(0.5,0.2)~0.29~0,15 + 0,04 + 0,1.
+4~Même réseau : neurone 2, poids (0.5,0.4), biais 0.2~0.53~0,25 + 0,08 + 0,2.
+4~Même réseau : neurone 3, poids (0.7,0.6), biais 0.3~0.77~0,35 + 0,12 + 0,3.
+4~Même réseau : somme avant sigmoïde, poids (0.9,0.8,0.7), biais 0.4~1.624~0,261 + 0,424 + 0,539 + 0,4.
+4~Même réseau : sortie après sigmoïde (3 décimales)~0.835~1/(1+e^-1,624).
+3~Arbre annale S1 : entropie d’un nœud value=[1,1]~1~50/50.
+3~Arbre annale S1 : entropie d’un nœud value=[5,0]~0~Nœud pur.
+2~Annale S1 25-26 : 22 lignes, KFold à 10 plis : taille minimale d’un jeu de test~2~22 = 2×3 + 8×2. Entraînement : 19 ou 20 (le corrigé écrit 2 ou 3 par erreur).
+`).forEach(([c,q,v,e])=>add({c:+c,type:"text",tag:"Exercice",key:q,q,num:+v,accept:[v],exp:e}));
+[[0,"Cycle du raisonnement à partir de cas","Remémorer|Réutiliser et adapter|Réviser|Capitaliser"],[1,"Pipeline de l’annale","Imputation|Standardisation|Modèle"],[2,"Protocole d’évaluation","Mettre le test de côté|Validation croisée|Choisir le modèle|Ré-entraîner sur tout l’apprentissage|Évaluer sur le test"],[3,"Algorithme k-means","Initialiser les centroïdes|Assigner chaque point|Recalculer les centroïdes|Répéter jusqu’à stabilisation"],[3,"Descente de coordonnées LASSO","Résidu partiel|Projection ρj|Seuillage doux"],[4,"Itération d’entraînement","Injecter un lot|Calculer l’erreur|Rétropropager le gradient|Mettre à jour les poids"],[5,"Détection de spams","Jeu de données|Nettoyage|Vectorisation|Apprentissage|Évaluation"]].forEach(([c,q,i])=>add({c,type:"order",tag:"Organisation",key:q,q:"Ordonnez : "+q,items:i.split("|"),exp:i.split("|").join(" → ")}));
+[["Pourquoi k-means converge-t-il ?","La SSE décroît strictement et le nombre de partitions est fini",["La SSE converge vers zéro","Les centroïdes sont tirés au hasard","k diminue à chaque itération"]],
+["Arbre annale S1 : prédiction pour CSP=1, Age=3, Pays=3 ?","Non",["Oui","Impossible à déterminer","Les deux à 50 %"]],
+["Code from scratch de la session 2 (myPredictor) : quelle méthode ?","Naïf bayésien",["Arbre de décision","k-means","Régression logistique"]],
+["myPredictor : exactitude 0,5625 et écart-type 0,2355. Usage industriel ?","Non : modèle faible et instable",["Oui : meilleur que 0,5","Oui : 20 évaluations suffisent","Oui après encodage ordinal"]],
+["KFold(n_splits=10, random_state=42) sans shuffle=True en sklearn actuel :","Lève une erreur",["Mélange les données","Stratifie la cible","Crée 42 plis"]],
+["Tumeurs : rappel 0,95 et précision 0,704. Interprétation ?","Peu d’oublis au prix de fausses alertes",["Peu de fausses alertes au prix d’oublis","Modèle parfait","Classes équilibrées"]]].forEach(([q,g,b])=>qcu(5,"Annale",q,q,g,b,g+"."));
 
         /* ===================== ÉTAT & RENDU QCM ===================== */
         let qcmDrawSize = 20;
+        let qcmPos = 0;
         let qcmActiveChap = -1;
         let qcmSession = [];
         let qcmAnswers = {};
@@ -487,6 +555,7 @@
                 return { answered: true, correct: a === b, display: val.map(i => q.opts[i]).join(" • ") };
             }
             if (q.type === "text") {
+                if (q.num !== undefined) { const v = parseFloat(String(val).replace(",", ".")); return { answered: true, correct: Math.abs(v - q.num) < (Math.abs(q.num) < 0.05 ? 0.0006 : 0.006) }; }
                 const norm = normalizeStr(val);
                 const ok = q.accept.some(acc => normalizeStr(acc) === norm);
                 return { answered: true, correct: ok, display: String(val).trim() };
@@ -500,7 +569,14 @@
         function prepareQcmSession(resetTimer = true) {
             document.getElementById("qcm-bank-subtitle").textContent =
                 `Banque ML : ${ML_BANK.length} questions uniques • Cours CM_ML + Annales 2024-2026`;
-            const picked = shuffle(ML_BANK).slice(0, Math.min(qcmDrawSize, ML_BANK.length));
+            const picked = [], keys = new Set();
+            for (const [type, part] of [["qcu", .4], ["qcm", .25], ["text", .3], ["order", .05]]) {
+                let n = Math.round(qcmDrawSize * part);
+                for (const q of shuffle(ML_BANK.filter(q => q.type === type))) {
+                    if (n && !keys.has(q.key)) { keys.add(q.key); picked.push(q); n--; }
+                }
+            }
+            picked.splice(0, picked.length, ...shuffle(picked));
             qcmSession = picked.map(q => {
                 if (q.type === "qcu") {
                     const pairs = shuffle(q.opts.map((t, i) => ({ t, ok: i === q.ans })));
@@ -520,6 +596,7 @@
             });
             qcmAnswers = {};
             qcmOrderDrafts = {};
+            qcmPos = 0;
             if (resetTimer) {
                 stopQcmTimer();
                 qcmSec = 30 * 60;
@@ -561,7 +638,7 @@
                 b.className = qcmActiveChap === idx
                     ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950"
                     : "px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800";
-                b.onclick = () => { qcmActiveChap = idx; renderQcmFilters(); renderQcmQuestions(); };
+                b.onclick = () => { qcmActiveChap = idx; qcmPos = 0; renderQcmFilters(); renderQcmQuestions(); };
                 return b;
             };
             el.appendChild(makeBtn(`Tous (${qcmSession.length})`, -1));
@@ -589,7 +666,9 @@
             const list = document.getElementById("qcm-questions-list");
             list.innerHTML = "";
             const rows = qcmActiveChap === -1 ? qcmSession : qcmSession.filter(q => q.c === qcmActiveChap);
-            rows.forEach((q, i) => {
+            qcmPos = Math.max(0, Math.min(qcmPos, rows.length - 1));
+            rows.slice(qcmPos, qcmPos + 1).forEach((q) => {
+                const i = qcmPos;
                 const ev = evalQcmQuestion(q, qcmAnswers[q.id]);
                 const card = document.createElement("article");
                 card.className = "bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-md";
@@ -624,7 +703,7 @@
                 }
 
                 if (q.type === "qcm") {
-                    const sel = new Set(qcmAnswers[q.id] || []);
+                    const sel = new Set(qcmAnswers[q.id] || qcmOrderDrafts[q.id] || []);
                     body.className = "space-y-2";
                     q.opts.forEach((opt, idx) => {
                         const lbl = document.createElement("label");
@@ -633,7 +712,7 @@
                         cb.type = "checkbox";
                         cb.checked = sel.has(idx);
                         cb.disabled = ev.answered;
-                        cb.onchange = () => { if (cb.checked) sel.add(idx); else sel.delete(idx); qcmAnswers[q.id] = [...sel]; updateQcmStats(); };
+                        cb.onchange = () => { if (cb.checked) sel.add(idx); else sel.delete(idx); qcmOrderDrafts[q.id] = [...sel]; };
                         const sp = document.createElement("span");
                         sp.textContent = opt;
                         lbl.append(cb, sp);
@@ -644,7 +723,7 @@
                         vb.type = "button";
                         vb.textContent = "Valider la sélection";
                         vb.className = "mt-2 px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold";
-                        vb.onclick = () => { if (!qcmAnswers[q.id]) qcmAnswers[q.id] = []; updateQcmStats(); renderQcmQuestions(); };
+                        vb.onclick = () => { qcmAnswers[q.id] = [...sel]; updateQcmStats(); renderQcmQuestions(); };
                         body.appendChild(vb);
                     }
                 }
@@ -712,6 +791,13 @@
                 }
                 list.appendChild(card);
             });
+            const nav = document.createElement("div");
+            nav.className = "flex justify-between items-center gap-3 mt-4 text-white";
+            const mk = (label, step) => { const b = document.createElement("button"); b.textContent = label; b.className = "px-4 py-2 rounded-lg bg-sky-700 disabled:opacity-30"; b.disabled = qcmPos + step < 0 || qcmPos + step >= rows.length; b.onclick = () => { qcmPos += step; renderQcmQuestions(); }; return b; };
+            const info = document.createElement("span");
+            info.textContent = rows.length ? `${qcmPos + 1} / ${rows.length}` : "Aucune question";
+            nav.append(mk("← Précédente", -1), info, mk("Suivante →", 1));
+            list.appendChild(nav);
         }
 
         function toggleQcmSummary() {
